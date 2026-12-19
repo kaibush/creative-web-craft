@@ -1,0 +1,62 @@
+---
+name: creative-web-craft
+description: >-
+  Guides the design and implementation of distinctive, creative, high-craft web pages,
+  landing pages, portfolios, interactive showcases, and editorial layouts. Use this skill
+  when the user asks to design or build a visually memorable, modern, cool, or heavily
+  crafted website or frontend page, refactor a generic UI to feel original, or distill
+  new visual and motion patterns into this skill.
+---
+
+# Creative Web Craft
+
+Build web pages that feel **authored**, not assembled from a default template. High visual craft comes from three aligned decisions: a sharp aesthetic point of view, tactile surface and typographic detail, and restrained, physically coherent motion.
+
+## Workflow
+
+### 1. Define a Design Thesis (Before Writing Code)
+Answer these five points briefly before scaffolding layout:
+- **Subject & Tone**: What is the page really about, and what mood fits it (e.g., calm architectural, razor-sharp technical, expressive poster, warm editorial, playful tactile)?
+- **Primary Archetype**: Choose **one** dominant direction from [aesthetic-directions.md](./references/aesthetic-directions.md). At most borrow one secondary accent—never mix three or more aesthetics.
+- **Signature Moment & Persistent Motif**: Pick **one** unforgettable centerpiece (e.g., a live interactive product stage, a typographic mask reveal, a scroll-choreographed visual narrative, or a spatial lighting canvas) and optionally **one persistent motif** (a recurring geometric anchor, line, or coordinate frame that transforms from intro through footer). Let the rest of the page stay quiet so it stands out.
+- **Concept Twist (Optional Duality)**: Consider one surprise that elevates the concept beyond static polish—such as a disciplined-vs-expressive mode toggle, a contextual lived-in stage instead of a sterile void, or turning rules/specs into playable controls.
+- **Copy Voice**: Replace generic marketing filler with crisp, concrete, rhythmic phrasing. Short claims beat vague adjectives.
+
+> **Frozen-Frame Test**: A great page must score high *even as a static screenshot*. Motion amplifies strong art direction; it never rescues weak typography, hierarchy, or composition.
+
+### 2. Establish Visual Tokens & Surface Craft
+- Define semantic CSS custom properties first (`--bg`, `--surface`, `--ink`, `--muted`, `--hairline`, `--accent`, `--radius`, `--ease-out`).
+- **Typography Pairing**: Pair fonts with intentional contrast (display vs. body vs. monospace/numeric metadata). For CJK + Latin pages, explicitly align x-height, weight, and line-height. Preload key above-the-fold font weights when using custom webfonts.
+- **Surface & Depth**: Prefer layered warmth/darkness, `1px` hairline rings (`box-shadow: 0 0 0 1px ...` or subtle borders), and quiet procedural texture (grain, fine hatching, drafting grid, soft radial light) over heavy default drop shadows.
+- **Polarity & First Paint**: If supporting light/dark themes, decide the theme before first paint in an inline `<head>` script and sync `<meta name="theme-color">` to eliminate flash.
+
+### 3. Compose Rhythm & Living Proof
+- **Break the Uniform Grid**: Vary section rhythm, scale, and alignment intentionally (e.g., full-bleed hero → asymmetric two-column proof → interactive stage → calm specification table → decisive CTA). Do not stack identical centered 3-card rows.
+- **Prefer Live Artifacts Over Static Placeholders**: Where possible, build interactive product mockups, stateful code/UI previews, responsive SVG diagrams, or manipulable demos in real DOM/CSS/JS rather than flat placeholder boxes.
+- **Spacing Discipline**: Use generous negative space around headlines and focal artifacts; tighten spacing inside dense data, code, or control groups to create clear visual contrast.
+
+### 4. Choreograph Motion & Stack With Restraint
+Consult [motion-vocabulary.md](./references/motion-vocabulary.md) for timing, scroll, and stack budgets, and [effect-patterns.md](./references/effect-patterns.md) when choosing signature interactive components (dither/ASCII/halftone rendering, tactile materiality, buttons/borders, spatial galleries, kinetic type, reactive fields, or procedural backgrounds). Stick to a **motion budget**:
+- **1** coherent easing family (e.g., fast-out smooth deceleration for UI state, slightly longer editorial ease for reveals).
+- **1–2** signature motion mechanics (e.g., scroll-linked focal transform + crisp masked headline reveal).
+- **Right-Sized Tech Stack**: Use pure CSS/DOM first; reach for timeline engines (e.g., GSAP/Anime.js), smooth inertia scroll (e.g., Lenis), vector state machines (e.g., Rive), or real-time 3D/shaders (e.g., Three.js/WebGL) *only* when the signature concept genuinely benefits.
+- **Small, crisp micro-feedback** on interactive elements (links, rows, toggles, buttons).
+- Animate GPU-friendly properties (`transform`, `opacity`, `clip-path`, `filter`) whenever possible and budget heavy assets strictly (lazy-load, compress models/textures, target 60fps on mid-tier hardware).
+- Guard hover/cursor effects with `@media (hover: hover) and (pointer: fine)` and disable or simplify non-essential motion under `prefers-reduced-motion: reduce`.
+- Gate staged initial reveals cleanly so content never stays permanently invisible if JS or fonts fail.
+
+### 5. Verify & Polish
+Run through [anti-slop-checklist.md](./references/anti-slop-checklist.md) before finishing:
+- Confirm visual hierarchy at desktop and mobile viewports (no clipped typography, cramped margins, or horizontal overflow).
+- Check text contrast, keyboard focus states, and reduced-motion readability.
+- When a browser, dev server, or screenshot tool is available, inspect the rendered output and refine spacing, timing, or contrast flaws in at least one polish pass.
+
+## Distilling New References Into This Skill
+When the user wants to absorb inspiration from a great website or template:
+1. Analyze the **underlying mechanism**, not the brand, subject, or URL.
+2. Extract reusable abstractions using the template at the bottom of [anti-slop-checklist.md](./references/anti-slop-checklist.md):
+   - Layout cadence & grid tension
+   - Typographic pairing & scale ratio
+   - Surface / color / texture treatment
+   - Interaction / motion primitive and easing feel
+3. Append only generalized, brand-free patterns to `references/aesthetic-directions.md`, `references/motion-vocabulary.md`, or `references/effect-patterns.md`. Keep `SKILL.md` concise.
