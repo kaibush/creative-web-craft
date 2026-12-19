@@ -12,6 +12,22 @@ description: >-
 
 Build web pages that feel **authored**, not assembled from a default template. High visual craft comes from three aligned decisions: a sharp aesthetic point of view, tactile surface and typographic detail, and restrained, physically coherent motion.
 
+## Wish-Driven Mode (Short / Vague Prompts)
+Users often give a single-sentence wish (e.g., "make a personal portfolio", "build a cool product homepage", "帮我做个有创意的落地页") without design jargon. **Own the creative direction yourself**:
+1. **Do not stall with a questionnaire** and **do not fall back to a generic template** just because the prompt is brief.
+2. Silently infer the strongest fitting **archetype**, **palette polarity**, **font pairing**, **layout rhythm**, and **one signature centerpiece** from the subject alone.
+3. Briefly state your chosen creative direction in **3–4 plain lines** (no heavy jargon), then **immediately build it**.
+4. At the end of your reply, offer **3–4 ultra-short steering chips** the user can reply with to pivot instantly (e.g., `更高级克制` / `更暗黑酷炫` / `更好玩有温度` / `再加一个互动彩蛋`).
+
+### Translating Plain-Language Feedback
+| User Says | Design & Motion Adjustment |
+| :--- | :--- |
+| "再高级点" / "more refined" | Increase negative space, tighten display tracking, step back to 1 accent + `1px` hairlines, replace heavy shadows with surface tone stepping, calm secondary motion. |
+| "再炫酷点" / "cooler / bolder" | Upgrade the single signature moment (e.g., dither/ASCII/shader canvas, velocity-coupled scroll, rotating `1px` conic border, or dual-mode toggle) while keeping body text clean. |
+| "别太花哨" / "too busy" | Strip competing animations to 1 focal interaction + fast `160ms` micro-feedback; unify to one easing curve and fewer accent hues. |
+| "有温度 / 好玩点" / "playful" | Switch to warm base tones, softer radii, tactile press offsets, subtle spring easing, and one draggable/playable widget. |
+| "换个完全不同的风格" / "try a new vibe" | Commit to a *different* archetype from [aesthetic-directions.md](./references/aesthetic-directions.md) (change polarity, font family, and grid cadence—not just the accent color). |
+
 ## Workflow
 
 ### 1. Define a Design Thesis (Before Writing Code)
