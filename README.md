@@ -2,15 +2,15 @@
 
 一套面向 **Antigravity、Claude Code、Codex CLI** 的通用前端创意设计 Skill（遵循开放的 `SKILL.md` Agent Skills 规范，渐进式加载）。
 
-目标很简单：让 AI 写出的页面摆脱“紫蓝渐变 + 三栏圆角卡片 + 乱弹动画”的模板味，建立**作者感、排版张力、材质细节、克制动效和 60fps 性能意识**。
+目标很简单：让 AI 写出的页面摆脱“渐变紫 / 黑客绿 / 泛滥橘黄 + 三栏圆角卡片 + 乱弹动画”的模板味，建立**作者感、克制的中性配色体系、排版张力、材质细节、物理动效和 60fps 性能意识**。
 
 ## 目录结构
 
 ```text
 creative-web-craft/
-├── SKILL.md                           # 核心 5 步工作流与触发描述
+├── SKILL.md                           # 核心 5 步工作流、配色护栏与触发描述
 ├── references/
-│   ├── aesthetic-directions.md        # 6 套美学方向 + 构图模式 + 中英混排 + Token 蓝图
+│   ├── aesthetic-directions.md        # 6 套美学方向 + 色彩反惯性体系与色板矩阵 + 构图 + 中英混排
 │   ├── motion-vocabulary.md           # 缓动家族 + 滚动/微交互/转场 + 技术栈与性能预算
 │   ├── effect-patterns.md             # 7 大交互与渲染效果模式（抖动/ASCII/材质/光边/画廊/场等）
 │   └── anti-slop-checklist.md         # 去模板味审校清单 + 新灵感蒸馏模板

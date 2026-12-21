@@ -15,18 +15,19 @@ Build web pages that feel **authored**, not assembled from a default template. H
 ## Wish-Driven Mode (Short / Vague Prompts)
 Users often give a single-sentence wish (e.g., "make a personal portfolio", "build a cool product homepage", "帮我做个有创意的落地页") without design jargon. **Own the creative direction yourself**:
 1. **Do not stall with a questionnaire** and **do not fall back to a generic template** just because the prompt is brief.
-2. Silently infer the strongest fitting **archetype**, **palette polarity**, **font pairing**, **layout rhythm**, and **one signature centerpiece** from the subject alone.
+2. Silently infer the strongest fitting **archetype**, **subject-derived palette** (neutral-dominant or monochrome first), **font pairing**, **layout rhythm**, and **one signature centerpiece** from the subject alone.
 3. Briefly state your chosen creative direction in **3–4 plain lines** (no heavy jargon), then **immediately build it**.
 4. At the end of your reply, offer **3–4 ultra-short steering chips** the user can reply with to pivot instantly (e.g., `更高级克制` / `更暗黑酷炫` / `更好玩有温度` / `再加一个互动彩蛋`).
 
 ### Translating Plain-Language Feedback
 | User Says | Design & Motion Adjustment |
 | :--- | :--- |
-| "再高级点" / "more refined" | Increase negative space, tighten display tracking, step back to 1 accent + `1px` hairlines, replace heavy shadows with surface tone stepping, calm secondary motion. |
-| "再炫酷点" / "cooler / bolder" | Upgrade the single signature moment (e.g., dither/ASCII/shader canvas, velocity-coupled scroll, rotating `1px` conic border, or dual-mode toggle) while keeping body text clean. |
+| "再高级点" / "more refined" | Increase negative space, tighten display tracking, step back to monochrome or 1 restrained accent + `1px` hairlines, replace heavy shadows with surface tone stepping, calm secondary motion. |
+| "再炫酷点" / "cooler / bolder" | Upgrade the single signature moment (e.g., dither/ASCII/shader canvas, velocity-coupled scroll, crisp `1px` metallic conic border, or dual-mode toggle) using high-contrast tonal lighting—never by adding purple or neon gradients. |
 | "别太花哨" / "too busy" | Strip competing animations to 1 focal interaction + fast `160ms` micro-feedback; unify to one easing curve and fewer accent hues. |
-| "有温度 / 好玩点" / "playful" | Switch to warm base tones, softer radii, tactile press offsets, subtle spring easing, and one draggable/playable widget. |
-| "换个完全不同的风格" / "try a new vibe" | Commit to a *different* archetype from [aesthetic-directions.md](./references/aesthetic-directions.md) (change polarity, font family, and grid cadence—not just the accent color). |
+| "颜色太土 / 太像 AI / 换个配色" / "fix the colors" | Reset to a 90%+ neutral or monochrome foundation (stone, porcelain, obsidian, or midnight navy) with at most 1 subject-grounded accent; strip any default purple gradients, acid/matrix greens, or generic orange/amber fills. |
+| "有温度 / 好玩点" / "playful" | Switch to warm chalk/paper base tones, softer radii, tactile press offsets, subtle spring easing, and one draggable/playable widget—without drifting into loud orange/yellow clichés. |
+| "换个完全不同的风格" / "try a new vibe" | Commit to a *different* archetype from [aesthetic-directions.md](./references/aesthetic-directions.md) (change polarity, hue family, font family, and grid cadence—not just the accent color). |
 
 ## Workflow
 
@@ -34,16 +35,22 @@ Users often give a single-sentence wish (e.g., "make a personal portfolio", "bui
 Answer these five points briefly before scaffolding layout:
 - **Subject & Tone**: What is the page really about, and what mood fits it (e.g., calm architectural, razor-sharp technical, expressive poster, warm editorial, playful tactile)?
 - **Primary Archetype**: Choose **one** dominant direction from [aesthetic-directions.md](./references/aesthetic-directions.md). At most borrow one secondary accent—never mix three or more aesthetics.
+- **Palette Intent**: Derive colors from the subject's real-world materiality (stone, porcelain, ink, brushed aluminum, deep navy, oxblood, paper)—never default to AI cliché hues. Commit to **85–95% neutrals** (ground, stepped surfaces, ink) and **0–1 intentional accent** (pure monochrome is often the sharpest choice).
 - **Signature Moment & Persistent Motif**: Pick **one** unforgettable centerpiece (e.g., a live interactive product stage, a typographic mask reveal, a scroll-choreographed visual narrative, or a spatial lighting canvas) and optionally **one persistent motif** (a recurring geometric anchor, line, or coordinate frame that transforms from intro through footer). Let the rest of the page stay quiet so it stands out.
-- **Concept Twist (Optional Duality)**: Consider one surprise that elevates the concept beyond static polish—such as a disciplined-vs-expressive mode toggle, a contextual lived-in stage instead of a sterile void, or turning rules/specs into playable controls.
-- **Copy Voice**: Replace generic marketing filler with crisp, concrete, rhythmic phrasing. Short claims beat vague adjectives.
+- **Concept Twist & Copy Voice**: Consider one surprise that elevates the concept beyond static polish (a disciplined-vs-expressive toggle, a contextual stage, or playable specs), and replace marketing filler with crisp, concrete, rhythmic phrasing.
 
 > **Frozen-Frame Test**: A great page must score high *even as a static screenshot*. Motion amplifies strong art direction; it never rescues weak typography, hierarchy, or composition.
 
-### 2. Establish Visual Tokens & Surface Craft
+### 2. Establish Visual Tokens, Color Discipline & Surface Craft
 - Define semantic CSS custom properties first (`--bg`, `--surface`, `--ink`, `--muted`, `--hairline`, `--accent`, `--radius`, `--ease-out`).
+- **Break AI Color Defaults**: Unless the user or brand explicitly requests them, **do not** default to:
+  1. **Purple / indigo / violet glow gradients** (especially purple-to-cyan or neon mesh blobs),
+  2. **Matrix / neon / acid greens** on dark surfaces, or
+  3. **Default orange / amber / warm-yellow accents** recycled across unrelated sites.
+  Consult the curated palette families in [aesthetic-directions.md](./references/aesthetic-directions.md) to pick a fresh, subject-native hue—or stay intentionally monochrome.
+- **Gradient Discipline**: Prefer flat stepped surfaces, crisp `1px` hairlines, and quiet grain over gradients. When atmospheric lighting is needed, use **single-hue tonal shifts** or **low-opacity neutral light (`≤ 10%`)**—never saturated multi-hue washes.
 - **Typography Pairing**: Pair fonts with intentional contrast (display vs. body vs. monospace/numeric metadata). For CJK + Latin pages, explicitly align x-height, weight, and line-height. Preload key above-the-fold font weights when using custom webfonts.
-- **Surface & Depth**: Prefer layered warmth/darkness, `1px` hairline rings (`box-shadow: 0 0 0 1px ...` or subtle borders), and quiet procedural texture (grain, fine hatching, drafting grid, soft radial light) over heavy default drop shadows.
+- **Surface & Depth**: Prefer layered neutral tone stepping, `1px` hairline rings (`box-shadow: 0 0 0 1px ...` or subtle borders), and quiet procedural texture (grain, fine hatching, drafting grid, soft tonal light) over heavy default drop shadows.
 - **Polarity & First Paint**: If supporting light/dark themes, decide the theme before first paint in an inline `<head>` script and sync `<meta name="theme-color">` to eliminate flash.
 
 ### 3. Compose Rhythm & Living Proof

@@ -17,7 +17,7 @@ Turns imagery, video, gradients, or 3D geometry into crisp retro-technical graph
 Gives flat screens physical weight and analog tension.
 - **Paper, Curl & Peel**: Layer fine noise grain, subtle edge highlights, soft contact shadows, and `skew`/`rotateX`/`clip-path` lifts for stickers, envelopes, posters, or tear-away cards.
 - **Refraction & Lens**: Localized distortion lenses (`backdrop-filter` + SVG `<feDisplacementMap>` or GLSL UV offset) tracking cursor or scroll over imagery/type.
-- **Caustics & Silk/Chromatic Flows**: Layered animated radial/domain-warped gradients or subtle RGB-channel split strictly along edges during motion bursts.
+- **Caustics & Tonal Silk Flows**: Layered animated radial/domain-warped fields or subtle specular light shifts—keep them **monochromatic or narrow-hue tonal** (e.g., obsidian-to-silver or deep navy light play) rather than saturated purple/pink/cyan rainbow washes. Reserve chromatic RGB edge splits strictly for brief motion bursts.
 - **Contrast Pairing**: Combine a tactile matte texture (grain, hatch, cloth/paper) with one glossy/metallic focal object to maximize depth.
 
 ---
@@ -31,7 +31,7 @@ Small signature controls immediately raise perceived craft:
   - *Tactile offset / press*: Crisp `1px–2px` hard border offset that collapses on `:active` (`translate(2px, 2px)`).
   - *Arrow reveal*: Expand icon slot smoothly while nudging label horizontally.
 - **Borders**:
-  - *Rotating conic aura*: Mask a `@property --angle` spinning `conic-gradient` onto a `1px` border ring (`padding: 1px` mask composite) for subtle living focus—never apply to every card at once.
+  - *Rotating conic aura*: Mask a `@property --angle` spinning `conic-gradient` onto a `1px` border ring (`padding: 1px` mask composite) for subtle living focus—keep the highlight metallic/tonal (silver, soft white, or muted `--ink`), never neon rainbow or glowing purple, and apply to at most one focal element.
   - *Pointer spotlight hairline*: Reveal a radial gradient strictly along card borders using shared container pointer coordinates.
 - **Loaders**:
   - Keep them *brief and purposeful*: hairline top/edge progress rule, crisp mechanical flap/counter readout, or minimal tile/gyro geometry. Never stall above-the-fold text behind decorative fake loaders.
@@ -90,7 +90,7 @@ Cleaner, infinitely sharper, and lighter than bloated background videos:
   background: conic-gradient(
     from var(--border-angle),
     transparent 0deg 260deg,
-    color-mix(in srgb, var(--accent) 85%, white) 320deg,
+    color-mix(in srgb, var(--ink) 55%, transparent) 320deg,
     transparent 360deg
   );
   animation: spin-border 5s linear infinite;

@@ -3,7 +3,8 @@
 Use this checklist to catch generic, forgettable, or over-animated patterns before shipping.
 
 ## Common Template Smells to Eliminate
-- [ ] **Default AI palette**: Unmotivated purple/indigo-to-cyan gradients and glowing neon blobs everywhere.
+- [ ] **Default AI hue traps**: Unmotivated purple/indigo/violet glow gradients, matrix/neon/acid greens on dark canvases, or recycled orange/amber/terracotta accents unrelated to the subject.
+- [ ] **Weak neutral backbone**: Competing saturated fills or multi-hue mesh blurs instead of letting neutral surfaces, crisp typography, and `1px` hairlines carry 85–95% of the visual weight.
 - [ ] **Copy-paste grid**: Endless identical centered 3-column rounded cards with identical icon + title + 2-line caption.
 - [ ] **Flat fake visuals**: Static gray placeholder rectangles or stretched stock screenshots where a live interactive DOM/SVG mockup could sit.
 - [ ] **Generic copy**: Buzzword headlines ("Next-gen", "Revolutionize", "Seamless experience", "Unleash your potential") instead of concrete, specific, rhythmic claims.
@@ -19,6 +20,7 @@ Evaluate the finished page like an experienced design & engineering jury: **Visu
 
 ### Visual & Typographic (~40%)
 - [ ] **Frozen-Frame Test**: Does the page look striking and intentional even with all animations paused?
+- [ ] **Color Restraint & Subject Fit**: Is 85–95% of the page neutral/monochrome with at most 1 subject-derived accent—and zero unrequested purple gradients, neon/acid greens, or generic orange/amber fills?
 - [ ] Can you describe the page's aesthetic personality in 3 words without using "modern" or "clean"?
 - [ ] Is there unmistakable scale contrast between hero display, section headers, body text, and technical labels?
 - [ ] Do light and dark surfaces (if both exist) avoid raw flash on load (`theme-color` and `data-theme` set pre-paint)?
