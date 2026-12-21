@@ -28,6 +28,7 @@ Users often give a single-sentence wish (e.g., "make a personal portfolio", "bui
 | "颜色太土 / 太像 AI / 换个配色" / "fix the colors" | Reset to a 90%+ neutral or monochrome foundation (stone, porcelain, obsidian, or midnight navy) with at most 1 subject-grounded accent; strip any default purple gradients, acid/matrix greens, or generic orange/amber fills. |
 | "有温度 / 好玩点" / "playful" | Switch to warm chalk/paper base tones, softer radii, tactile press offsets, subtle spring easing, and one draggable/playable widget—without drifting into loud orange/yellow clichés. |
 | "换个完全不同的风格" / "try a new vibe" | Commit to a *different* archetype from [aesthetic-directions.md](./references/aesthetic-directions.md) (change polarity, hue family, font family, and grid cadence—not just the accent color). |
+| "太黑了 / 换个亮一点的" / "too dark" | Flip the surface polarity to a light paper/stone/chalk ground with dark ink, keep the same palette family and accent discipline, and re-balance hairline and shadow contrast for the light ground. |
 
 ## Workflow
 
@@ -36,6 +37,7 @@ Answer these five points briefly before scaffolding layout:
 - **Subject & Tone**: What is the page really about, and what mood fits it (e.g., calm architectural, razor-sharp technical, expressive poster, warm editorial, playful tactile)?
 - **Primary Archetype**: Choose **one** dominant direction from [aesthetic-directions.md](./references/aesthetic-directions.md). At most borrow one secondary accent—never mix three or more aesthetics.
 - **Palette Intent**: Derive colors from the subject's real-world materiality (stone, porcelain, ink, brushed aluminum, deep navy, oxblood, paper)—never default to AI cliché hues. Commit to **85–95% neutrals** (ground, stepped surfaces, ink) and **0–1 intentional accent** (pure monochrome is often the sharpest choice).
+- **Surface Polarity (Light vs. Dark)**: Choose light or dark deliberately from the subject's real-world lighting—**default to light/paper surfaces** unless the subject is intrinsically nocturnal, cinematic, or hardware-lit (e.g., audio/video tools, dev observability, gaming, flagship launches). Do **not** drift to a dark canvas just because dark feels "cooler" or more premium; portfolios, photography, architecture, editorial, and consumer products usually read sharper on a light or mid-tone neutral ground. If both polarities exist, make the switch an explicit concept (e.g., a mode toggle), not an accident.
 - **Signature Moment & Persistent Motif**: Pick **one** unforgettable centerpiece (e.g., a live interactive product stage, a typographic mask reveal, a scroll-choreographed visual narrative, or a spatial lighting canvas) and optionally **one persistent motif** (a recurring geometric anchor, line, or coordinate frame that transforms from intro through footer). Let the rest of the page stay quiet so it stands out.
 - **Concept Twist & Copy Voice**: Consider one surprise that elevates the concept beyond static polish (a disciplined-vs-expressive toggle, a contextual stage, or playable specs), and replace marketing filler with crisp, concrete, rhythmic phrasing.
 

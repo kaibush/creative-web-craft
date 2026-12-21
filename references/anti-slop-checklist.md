@@ -21,6 +21,7 @@ Evaluate the finished page like an experienced design & engineering jury: **Visu
 ### Visual & Typographic (~40%)
 - [ ] **Frozen-Frame Test**: Does the page look striking and intentional even with all animations paused?
 - [ ] **Color Restraint & Subject Fit**: Is 85–95% of the page neutral/monochrome with at most 1 subject-derived accent—and zero unrequested purple gradients, neon/acid greens, or generic orange/amber fills?
+- [ ] **Deliberate Polarity**: Does the light-vs-dark choice match the subject's native lighting (light/paper default for portfolios, photography, architecture, editorial, consumer sites; dark only with a clear nocturnal/instrument reason)—rather than defaulting to a dark canvas because it feels "cooler"?
 - [ ] Can you describe the page's aesthetic personality in 3 words without using "modern" or "clean"?
 - [ ] Is there unmistakable scale contrast between hero display, section headers, body text, and technical labels?
 - [ ] Do light and dark surfaces (if both exist) avoid raw flash on load (`theme-color` and `data-theme` set pre-paint)?

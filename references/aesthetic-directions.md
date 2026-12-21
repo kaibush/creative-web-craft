@@ -20,7 +20,7 @@ Best for infrastructure, AI tooling, audio/video tools, observability, hardware-
 
 ### 3. Gallery / High-Fashion Minimal
 Best for creative studios, portfolios, photography, architecture, luxury objects.
-- **Palette**: Near-monochrome canvas (pure white, cold gallery gray, or deep obsidian) with vast negative space; let imagery or one sculptural object carry all color.
+- **Palette**: Near-monochrome canvas with vast negative space; **default to white / cold gallery gray** for photography, architecture, and daylight work, reserving deep obsidian for night, cinema, or darkroom subjects. Let imagery or one sculptural object carry all color.
 - **Typography**: Extreme scale contrast (oversized display type vs. quiet `11px–13px` tracked uppercase captions).
 - **Surface**: Flat planes, full-bleed imagery, edge-aligned index numbers, zero decorative chrome.
 - **Motion**: Slow, fluid easing, clip-path wipes, subtle scroll parallax, image reveal curtains.
@@ -63,10 +63,16 @@ Unless the user or brand explicitly asks for them, steer clear of these overused
 2. **Matrix / Neon / Acid green on black** → Replace with *cool brushed aluminum, graphite + glacial white, or steel/ice-blue* instrument contrast.
 3. **Default Orange / Amber / Terracotta accents** → Replace with *cobalt/Klein blue, deep oxblood/burgundy, Swiss crimson, slate-teal, or pure monochrome ink*.
 
+### Polarity Discipline (When to Go Light vs. Dark)
+Dark canvases are not the default "premium" choice—pick polarity from the subject's native lighting:
+- **Default to light / paper / stone** for portfolios, photography, architecture, editorial, publishing, culture, consumer and lifestyle products, education, and most marketing sites. Daylight and white gallery walls make imagery and typography read with more authority.
+- **Reserve dark** for intrinsically nocturnal, screen-lit, or instrument contexts: audio/video tooling, developer observability, gaming, cinema, hardware showcases, flagship spatial launches, and night-time/ambient stories.
+- **Do not pick dark just to look "cool"**: if you cannot name a subject reason for darkness, use a light or mid-tone neutral ground. When both exist, make the switch a deliberate concept (e.g., a theme toggle) rather than an unconsidered default.
+
 ### Curated High-Craft Palette Families (Rotate by Subject — Never Reuse One Default)
 | Family | Best Fit | Ground (`--bg`) | Stepped Surface | Ink (`--ink`) | Restrained Accent (`--accent`) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Architectural Monochrome** | Studios, portfolios, luxury, precision tools | `#f6f7f8` (or `#0b0c0e`) | `#ffffff` (or `#141619`) | `#111317` (or `#f0f2f5`) | None — use `--ink` & subtle gray steps |
+| **Architectural Monochrome** | Studios, portfolios, luxury, precision tools | `#f6f7f8` (or `#0b0c0e` only for night/cinema subjects) | `#ffffff` (or `#141619`) | `#111317` (or `#f0f2f5`) | None — use `--ink` & subtle gray steps |
 | **Porcelain & Cobalt** | Modern software, Swiss editorial, design systems | `#f7f8fa` | `#ffffff` / `#eef1f5` | `#10141a` | `#1b4fd8` (deep cobalt) |
 | **Obsidian & Glacial Silver** | AI tools, infra, hardware, audio/video | `#090b0e` | `#12151a` / `#1a1f27` | `#edf0f5` | `#8ab4e8` (ice steel) or pure `#ffffff` |
 | **Midnight Prussian & Bone** | Flagship launches, spatial stories, finance/craft | `#0b1320` | `#121d2f` | `#ebe7df` | `#c8d6e5` (cool mist) or `#d6c3a5` (muted brass) |
