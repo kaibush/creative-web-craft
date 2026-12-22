@@ -5,11 +5,11 @@ Pick **one primary direction** per project. Combining too many aesthetics flatte
 ## Core Archetypes
 
 ### 1. Editorial / Print-Inspired Precision
-Best for developer tools, writing platforms, essays, documentation-first products, indie software, independent publishing.
-- **Palette**: Light matte paper or quiet architectural off-white paired with deep ink (dark ink-ground only for explicit night reading modes). Pure monochrome or one restrained print-ink hue derived from the subject (e.g., iron-gall blue, pine green, plum, sepia-umber, deep burgundy—avoid unmotivated generic orange).
+Best for essays, documentation-first products, indie software, independent publishing, journalism.
+- **Palette**: Crisp white, cool rag neutral, or matte archival stock paired with deep charcoal/slate ink (dark ink-ground only for night reading modes). Pure monochrome or one restrained ink hue (iron-gall blue, pine green, plum, burgundy, deep slate).
 - **Typography**: Optical editorial serif display + readable grotesque or humanist body + optional monospace for metrics, shortcuts, and metadata.
-- **Surface**: Uncoated paper feel, faint drafting/baseline rules, or pure flat planes; razor-thin `1px` rules separating sections; crisp subtle corners (`4px–12px` or square).
-- **Motion**: Deliberate, ink-on-paper deceleration with calm settling and zero bounce.
+- **Surface**: Pure flat planes or subtle matte grain/baseline rules; razor-thin `1px` rules separating sections; crisp subtle corners (`4px–12px` or square).
+- **Motion**: Deliberate, calm deceleration with zero bounce.
 
 ### 2. Technical / Instrument UI
 Best for infrastructure, AI tooling, audio/video tools, observability, hardware-adjacent products, scientific tools.
@@ -34,55 +34,54 @@ Best for cultural events, design experiments, music, creative campaigns, festiva
 
 ### 5. Atmospheric / Spatial Canvas
 Best for flagship product launches, WebGL/shader experiments, immersive storytelling, gaming, sound/cinema experiences.
-- **Palette**: Deep **tonal** ambient fields (wet basalt, midnight ink, deep spruce, smoked glass, dark umber, or architectural fog) shaped by single-hue lightness shifts and neutral specular lighting—**explicitly avoid** purple/violet/indigo-to-cyan SaaS glow gradients.
+- **Palette**: Deep **tonal** ambient fields (wet basalt, midnight ink, deep spruce, smoked glass, slate-charcoal, or architectural fog) shaped by single-hue lightness shifts and neutral specular lighting—zero multi-hue neon glows.
 - **Typography**: High-legibility sans or sculpted serif floating cleanly above atmospheric layers.
 - **Surface**: Layered depth via subtle translucency, anti-banding tonal noise, responsive pointer lighting.
 - **Motion**: Scroll-scrubbed layer progression, damped pointer tracking, quiet atmospheric drift.
 
 ### 6. Tactile / Playful Craft
 Best for consumer apps, educational tools, food/lifestyle brands, creative playgrounds, community platforms.
-- **Palette**: Curated low-to-mid saturation mineral, botanical, or print pigments anchored by crisp dark ink on a quiet off-white or softly tinted ground—avoid harsh neon greens or loud default orange-yellows (earthy/warm pigments are fine when intrinsic to the subject).
+- **Palette**: Curated low-to-mid saturation mineral, coastal, botanical, or studio pigments (sky-slate, sage, soft lilac-grey, cerulean, rose, spruce) anchored by crisp ink on a clean white or softly tinted cool/neutral ground.
 - **Typography**: Friendly rounded, quirky humanist, or expressive geometric display paired with comfortable body text.
-- **Surface**: Tactile geometry (soft pills, layered cut-paper cards, stamped tags, gentle tilt), physical press offsets.
+- **Surface**: Tactile geometry (soft pills, layered cut-out cards, stamped tags, gentle tilt), physical press offsets.
 - **Motion**: Lively damped spring physics, magnetic hover hints, satisfying stateful micro-interactions.
 
 ---
 
-## Color Craft & Breaking AI Hue Defaults
+## Color Craft, Temperature Balance & Color-Blocking
 
-Color restraint separates authored design from generic AI output. Derive every palette fresh from the subject's real-world materiality rather than default "tech" tropes or copied swatch tables.
+Color restraint is **one** strategy—not a mandate to paint every page beige with `1px` hairlines. Choose the right color architecture from the subject first, then derive fresh hues across the full spectrum.
 
-### The 90 / 8 / 2 Neutral-Dominance Rule
-- **~85–95% Neutral Foundation**: Canvas background, stepped surface layers, primary ink, and muted copy carry almost the entire page.
-- **~5–10% Structural Signals**: `1px` hairlines, grid ticks, subtle tonal shadows, and muted metadata.
-- **0–5% Intentional Accent**: At most **one** deliberate hue for primary actions or key status cues. **0% (pure monochrome)** is often sharpest when photography or artifacts already provide color.
+### Color Strategies (Rotate Across Projects — Don't Default to Restrained Beige)
+- **Restrained Neutral (`90 / 8 / 2`)**: Pure white, cool silver-grey, stone, or deep dark ground (`85–95%`) + structural rules (`5–10%`) + 0–1 accent hue (`0–5%`). Best for galleries, tools, and documentation.
+- **Flat Color-Blocks**: Full-bleed solid chromatic bands (deep cobalt, spruce green, wine, slate-teal, mineral ochre, graphite) paired with crisp high-contrast ink and zero gradients. Best for bold brands, festivals, creative landing pages, and campaigns.
+- **Alternating Polarity Chapters**: Stark light bands snapping cleanly into deep dark or saturated solid bands per section—high rhythm without clutter.
+- **Duotone Contrast**: Two committed flat hues (foreground + ground) carrying the entire site; zero muddy grays or soft blurs.
+- **Monochrome Imagery-Led**: Pure white/black/neutral UI chrome where full-bleed photography provides 100% of the color.
+- **Tinted Monochromatic**: One calm hue family (blue-slate, sage-green, plum-grey, steel) stepped cleanly in lightness across ground, panels, borders, and ink.
 
-### Three AI Hue Traps (And Avoiding Over-Correction)
-Unless the user or brand explicitly requests them, steer clear of these overused defaults:
-1. **Purple / Indigo / Violet glow gradients** → Shift to *single-hue tonal fields*, *crisp architectural light mode*, or *neutral specular lighting*.
-2. **Matrix / Neon / Acid green on black** → Shift to *low-chroma mineral/metal neutrals* with *one crisp, calm instrument cue*.
-3. **Recycled Orange / Amber / Terracotta accents** → Don't slap warm orange on unrelated SaaS/dev sites; reserve earthy/warm hues for subjects that literally evoke clay, timber, citrus, rust, flame, or desert.
-
-**Equally important — avoid collapsing into a 3-color cage:** Do not limit yourself to only monochrome, cobalt, crimson, or ice-blue. Any hue across the full wheel (botanical moss, mineral sage, deep spruce, slate-teal, storm blue, plum-ink, dusty rose, warm umber, walnut, raw linen, chalky ochre, graphite) feels authored when dialed to low-to-mid saturation and anchored inside an 85–95% neutral backbone.
+### Temperature Discipline (Break the Automatic Cream Default)
+- **Do not treat "light" as synonymous with cream/beige.** For light sites, spread naturally across **pure crisp white**, **cool silver / mist / blue-grey**, **neutral concrete / stone**, **mineral green-grey**, and **occasionally warm stock** (reserved for literal print, archival, bakery, or heritage themes).
+- Steer clear of unrequested **multi-hue purple/cyan glows**, **acid-neon-on-black**, and **unmotivated warm rust/vermilion/beige defaults**. When warm pigments truly belong (e.g., wood, spice, clay), balance them with cool neutral or stark white space rather than drowning the whole page in beige.
 
 ### Polarity Discipline (When to Go Light vs. Dark)
 Dark canvases are not the default "premium" choice—pick polarity from the subject's native lighting:
-- **Default to light / paper / stone** for portfolios, photography, architecture, editorial, publishing, culture, consumer and lifestyle products, education, and most marketing sites. Daylight and gallery walls give imagery and typography more authority.
+- **Default to light neutral** (pure white, cool mist, silver, mineral, or stone) for portfolios, photography, architecture, editorial, publishing, culture, consumer and lifestyle products, education, and most marketing sites. Daylight and gallery walls give imagery and typography more authority.
 - **Reserve dark** for intrinsically nocturnal, screen-lit, or instrument contexts: audio/video tooling, developer observability, gaming, cinema, hardware showcases, flagship spatial launches, and night-time/ambient stories.
-- **Do not pick dark just to look "cool"**: if you cannot name a subject reason for darkness, use a light or mid-tone neutral ground. When both exist, make the switch a deliberate concept (e.g., a theme toggle) rather than an unconsidered default.
+- **Do not pick dark just to look "cool"**: if you cannot name a subject reason for darkness, use a light neutral or alternating-band palette.
 
 ### Subject-to-Palette Derivation Matrix (Compute Fresh Values Per Project)
-Do **not** reuse canned hex codes across projects. Pick a materiality family below, then compute **fresh OKLCH or hex values** inside the lightness/chroma bands (verifying WCAG `≥ 4.5:1` for body copy and `≥ 3:1` for display type):
+Do **not** reuse canned hex codes across projects. Compute **fresh OKLCH or hex values** inside the lightness/chroma bands (verifying WCAG `≥ 4.5:1` for body copy and `≥ 3:1` for display type):
 
-| Materiality Family | Typical Fit | Polarity Default | Ground & Surface Targets | Ink Contrast | Accent Hue Direction (0–1 Hue, Low–Mid Chroma) |
+| Materiality Family | Typical Fit | Polarity / Temp | Ground & Surface Targets | Ink Contrast | Accent / Hue Direction |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Gallery / Architectural Neutral** | Studios, portfolios, photography, architecture | Light (dark only for night/cinema) | High-value cool or warm neutral (`L* 94–98%`), stepped plates `±3–6%` | Deep near-black ink (`L* 6–12%`) | None (monochrome) — let imagery carry all color |
-| **Uncoated Paper & Print Ink** | Essays, publishing, books, indie software | Light | Slightly warm/cool matte neutral (`L* 92–96%`, subtle chroma `≤ 0.02`) | Soft charcoal-ink (`L* 8–15%`) | Single historic ink hue (iron-gall, pine, plum, burgundy, slate, sepia) |
-| **Anodized Instrument / Metal** | Dev tools, infra, audio/video, hardware | Dark *or* crisp light by context | Matte neutral metal (`L* 6–12%` dark / `L* 90–94%` light), tight `3–5%` steps | High-contrast neutral (`≥ 7:1`) | One clinical domain signal (low-chroma steel, teal, frost, crimson, or pure white) |
-| **Nocturnal / Ambient Stage** | Spatial launches, cinema, night stories, gaming | Dark | Deep tinted neutral (`L* 5–11%`, chroma `0.015–0.04` — basalt, spruce, indigo-ink, umber) | Warm or cool pale bone (`L* 88–94%`) | Subtle neutral specular highlight or single muted tonal shift |
-| **Botanical / Mineral Craft** | Tea, architecture, outdoor, wellness, ceramics, nature | Light | Chalk, linen, wet stone, or pale sage neutral (`L* 91–96%`, chroma `≤ 0.025`) | Deep earth/forest/charcoal ink (`L* 10–18%`) | Desaturated organic pigment (moss, spruce, clay, lichen, river slate, iron) |
-| **Swiss Industrial / Poster** | Culture, events, music, bold campaigns, launches | Either (high contrast) | Stark light paper or deep raw ink ground | Maximum contrast pair | One unapologetic flat duotone pigment drawn from the event/brand (zero gradients) |
-| **Tactile Ceramic / Print Play** | Consumer apps, education, toys, community, food | Light | Warm chalk or softly tinted neutral (`L* 92–96%`, chroma `≤ 0.02`) | Friendly dark graphite/ink | 1 grounded mineral/print accent (cerulean, dusty rose, sage, muted butter, plum) |
+| **Pure Gallery White** | Studios, portfolios, photography, architecture | Light · Pure | Pure white or ultra-clean neutral (`L* 97–100%`, `C ≤ 0.004`), plates `±2–5%` | Deep neutral ink (`L* 6–12%`) | None (monochrome) — imagery provides all color |
+| **Cool Mist & Steel** | Software, audio, design systems, science, consumer | Light · Cool | Cool grey/blue-tinted neutral (`L* 93–97%`, `C 0.008–0.025`, cool hue) | Deep navy-charcoal (`L* 8–14%`) | Cobalt, steel-teal, slate-blue, or crisp graphite |
+| **Sage & Mineral Grey** | Tea, botanical, architecture, wellness, craft | Light · Cool–Neutral | Pale eucalyptus, river stone, or celadon-grey (`L* 92–96%`, `C ≤ 0.025`) | Deep spruce/charcoal ink (`L* 10–18%`) | Desaturated moss, jade-slate, river blue, or pine |
+| **Anodized Instrument** | Dev tools, infra, audio/video, hardware | Dark or Cool Light | Matte metal neutral (`L* 6–12%` dark / `L* 90–94%` light), tight `3–5%` steps | High-contrast neutral (`≥ 7:1`) | One clinical domain signal (ice, teal, crisp white, or muted crimson) |
+| **Nocturnal / Ambient Stage** | Spatial launches, cinema, night stories, gaming | Dark · Cool–Neutral | Deep tinted neutral (`L* 5–11%`, `C 0.015–0.04` — basalt, spruce, ink-navy) | Crisp pale neutral (`L* 88–94%`) | Neutral specular highlight or single muted tonal shift |
+| **Flat Chromatic Color-Block** | Creative landings, brands, events, posters | Either · Chromatic | Solid saturated/mid-tone bands (blue, forest, teal, wine, charcoal) + white | Maximum contrast pair | 1–2 flat hues blocking full sections (zero gradients) |
+| **Archival Stock & Ink** | Print, books, essays, heritage (explicit only) | Light · Warm | Matte archival neutral (`L* 93–97%`, `C ≤ 0.015`) — avoid yellow cast | Soft charcoal-ink (`L* 8–15%`) | Iron-gall blue, pine, plum, or deep burgundy |
 
 ### Gradient & Lighting Discipline
 - Default to **solid stepped surfaces + `1px` hairlines** (and only add procedural texture like grain, dot-grid, weave, or hatch when it reinforces the subject's materiality—pure flatness is often sharper).

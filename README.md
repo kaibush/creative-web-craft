@@ -13,7 +13,7 @@ creative-web-craft/
 │   ├── aesthetic-directions.md        # 6 套美学方向 + 色彩推导矩阵 + 首屏构图/文案语气/整页骨架 + 中英混排
 │   ├── motion-vocabulary.md           # 缓动物理区间 + 入场/滚动/微交互/转场 + 技术栈与性能预算
 │   ├── effect-patterns.md             # 7 大交互与渲染效果模式（抖动/ASCII/材质/光边/画廊/场等）
-│   ├── combo-axes.json                # 11 条独立设计轴（20 原型×16 配色×14 字体×12 首屏×12 骨架×35 效果…≈1.16 万亿组合）
+│   ├── combo-axes.json                # 12 条独立设计轴（含色彩策略/色温平衡，彻底打破暖米黄编辑部趋同）
 │   ├── signature-catalog.md           # 获奖级模式目录：菜单/文字/开场/滚动/转场/画廊/光标/物理玩具 + 题材匹配 + 实现契约
 │   ├── media-and-assets.md            # 真实影像 vs 程序化图形 vs SVG 决策、生图与调色策略
 │   ├── engineering-craft.md           # 现代 CSS 原语 + 真交互状态机 + 存量项目/业务 UI + 可视化与无障碍

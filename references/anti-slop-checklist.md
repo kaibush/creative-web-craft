@@ -4,9 +4,10 @@ Use this checklist to catch generic, forgettable, or over-animated patterns befo
 
 ## Common Template Smells to Eliminate
 - [ ] **Skill-example anchoring ("new house template")**: Literal hex codes, font trios, easing curves, section sequences (`Hero → Stage → Bento → Table → CTA`), `left-text / right-card` hero clones, two-line poetic comma+period slogans, texture classes, or canned steering chips lifted instead of derived from the subject.
-- [ ] **Default AI hue traps**: Unmotivated purple/indigo/violet glow gradients, matrix/neon/acid greens on dark canvases, or recycled orange/amber/terracotta accents unrelated to the subject.
-- [ ] **Over-corrected 3-color cage**: Collapsing every unrelated site into monochrome + cobalt/crimson/ice-blue when the subject invites a different muted, authentic pigment across the color wheel.
-- [ ] **Weak neutral backbone**: Competing saturated fills or multi-hue mesh blurs instead of letting neutral surfaces, crisp typography, and `1px` hairlines carry 85–95% of the visual weight.
+- [ ] **No-beige-editorial default**: Non-print, non-archival subjects automatically collapsing onto a warm cream/beige ground + dark serif + `1px` ruled sections (the default AI editorial look) instead of pure white, cool mist, dark tonal, or flat color-blocking.
+- [ ] **Default hue clichés**: Unmotivated multi-hue purple/cyan glows, acid-neon-on-black, or unrequested warm rust/vermilion/orange accents.
+- [ ] **Over-corrected narrow cage**: Forcing every unrelated site into the exact same restrained neutral formula when the direction calls for flat color-blocking, alternating polarity chapters, or cool/chromatic pigments.
+- [ ] **Muddy layering**: Competing saturated gradients or blur blobs behind copy instead of clean solid planes (neutral *or* flat chromatic), crisp typography, and clear contrast.
 - [ ] **Copy-paste grid**: Endless identical centered 3-column rounded cards with identical icon + title + 2-line caption.
 - [ ] **Fake or mismatched media**: Crude hand-drawn SVG scenes standing in for photography, interiors, ceramics, food, or physical products—or static gray boxes / unverified broken image URLs.
 - [ ] **Generic copy**: Buzzword headlines ("Next-gen", "Revolutionize", "Seamless experience", "Unleash your potential") instead of concrete, specific, rhythmic claims.
@@ -22,8 +23,8 @@ Evaluate the finished page like an experienced design & engineering jury: **Visu
 
 ### Visual & Typographic (~40%)
 - [ ] **Frozen-Frame Test**: Does the page look striking and intentional even with all animations paused?
-- [ ] **Color Restraint & Subject Fit**: Is 85–95% of the page neutral/monochrome with at most 1 subject-derived accent—and zero unrequested purple gradients, neon/acid greens, or generic orange/amber fills?
-- [ ] **Deliberate Polarity**: Does the light-vs-dark choice match the subject's native lighting (light/paper default for portfolios, photography, architecture, editorial, consumer sites; dark only with a clear nocturnal/instrument reason)—rather than defaulting to a dark canvas because it feels "cooler"?
+- [ ] **Color Strategy & Temperature Fit**: Does the palette match the rolled `colorMode` and `palette` temperature (pure white, cool mist, neutral, dark, chromatic color-block, or explicit warm stock)—with zero unrequested glows or beige drift?
+- [ ] **Deliberate Polarity**: Does the light-vs-dark choice match the subject's native lighting (light neutral default—pure white, cool grey, or mineral tint—for portfolios, photography, architecture, editorial, consumer sites; dark only with a clear nocturnal/instrument reason)?
 - [ ] Can you describe the page's aesthetic personality in 3 words without using "modern" or "clean"?
 - [ ] Is there unmistakable scale contrast between hero display, section headers, body text, and technical labels?
 - [ ] Do light and dark surfaces (if both exist) avoid raw flash on load (`theme-color` and `data-theme` set pre-paint)?

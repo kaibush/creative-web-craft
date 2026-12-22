@@ -256,7 +256,69 @@ const AUDIT_FN = `(() => {
     else if (f.status === 'error') failedFonts.push(f.family.replace(/["']/g, ''));
   }
 
+  const toHex = ({ r, g, b }) => '#' + [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+  const bodyBgObj = effectiveBg(document.body).bg;
+  const bgLum = lum(bodyBgObj);
+  const bgDeltaRB = bodyBgObj.r - bodyBgObj.b;
+  const bgMaxMin = Math.max(bodyBgObj.r, bodyBgObj.g, bodyBgObj.b) - Math.min(bodyBgObj.r, bodyBgObj.g, bodyBgObj.b);
+  const bgTemp = bgLum < 0.18
+    ? 'dark'
+    : bgMaxMin <= 4 && bgLum >= 0.94
+      ? 'pure-white'
+      : bgDeltaRB >= 7 && bgLum >= 0.78
+        ? 'warm-cream'
+        : bgDeltaRB <= -7 && bgLum >= 0.78
+          ? 'cool-light'
+          : bgMaxMin >= 28
+            ? 'chromatic'
+            : 'neutral-light';
+  const rootCs = getComputedStyle(document.documentElement);
+  const accentRaw = (rootCs.getPropertyValue('--accent') || '').trim();
+  const h1El = document.querySelector('h1');
+  const h1Rect = h1El ? h1El.getBoundingClientRect() : null;
+  const h1Text = h1El ? (h1El.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 80) : '';
+  const heroLayout = !h1Rect
+    ? 'none'
+    : h1Rect.left > window.innerWidth * 0.2 && Math.abs((h1Rect.left + h1Rect.right) / 2 - window.innerWidth / 2) < 120
+      ? 'centered'
+      : h1Rect.width < window.innerWidth * 0.52 && h1Rect.left < window.innerWidth * 0.25
+        ? 'left-column'
+        : 'wide-display';
+  const blankSections = [];
+  for (const sec of document.querySelectorAll('section')) {
+    const r = sec.getBoundingClientRect();
+    if (r.height < 260) continue;
+    const cs = getComputedStyle(sec);
+    const hasMedia = sec.querySelectorAll('img, canvas, svg, video').length > 0;
+    const txtLen = (sec.innerText || '').replace(/\\s+/g, '').length;
+    if (parseFloat(cs.opacity) < 0.1 || (!hasMedia && txtLen < 4)) {
+      blankSections.push({
+        id: sec.id || String(sec.className || '').trim().split(/\\s+/)[0] || 'section',
+        height: Math.round(r.height),
+        opacity: Number(parseFloat(cs.opacity).toFixed(2)),
+        textChars: txtLen,
+      });
+    }
+  }
+  const hiddenChildren = [...document.querySelectorAll('section [style*="opacity"], main [data-reveal], section [data-reveal]')].filter((el) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 40 && r.height > 20 && parseFloat(getComputedStyle(el).opacity) < 0.1;
+  }).length;
+  const fingerprint = {
+    bgHex: toHex(bodyBgObj),
+    bgLum: Number(bgLum.toFixed(2)),
+    bgTemp,
+    accentToken: accentRaw || null,
+    displayFont: h1El ? getComputedStyle(h1El).fontFamily.split(',')[0].replace(/["']/g, '').trim() : null,
+    bodyFont: getComputedStyle(document.body).fontFamily.split(',')[0].replace(/["']/g, '').trim(),
+    heroLayout,
+    h1Text,
+    blankSections,
+    stillHiddenCount: hiddenChildren,
+  };
+
   return {
+    fingerprint,
     desktop: {
       innerWidth: window.innerWidth,
       scrollWidth: document.documentElement.scrollWidth,
@@ -381,15 +443,17 @@ try {
   const desktopShot = await cdp.send('Page.captureScreenshot', { format: 'png' }, sid);
   writeFileSync(join(outDir, 'desktop.png'), Buffer.from(desktopShot.data, 'base64'));
 
-  // Sweep scroll once so IntersectionObserver-driven sections reveal for full.png & DOM audit
+  // Sweep scroll slowly so IntersectionObserver reveals settle completely before full.png & DOM audit
   const totalHRes = await cdp.send(
     'Runtime.evaluate',
     {
       expression: `(async () => {
         const h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-        for (let y = 0; y <= h; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 90)); }
+        for (let y = 0; y <= h; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 180)); }
+        window.scrollTo(0, h);
+        await new Promise((r) => setTimeout(r, 350));
         window.scrollTo(0, 0);
-        await new Promise((r) => setTimeout(r, 450));
+        await new Promise((r) => setTimeout(r, 850));
         return Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
       })()`,
       awaitPromise: true,
@@ -454,6 +518,9 @@ try {
   if (audit.a11y.missingAccessibleName.length) warnings.push(`missingAccessibleName (${audit.a11y.missingAccessibleName.length})`);
   if (audit.contrastIssues.length) warnings.push(`contrastIssues (${audit.contrastIssues.length})`);
   if (mobile.smallTargets > 0) warnings.push(`smallMobileTargets<36px (${mobile.smallTargets})`);
+  if (audit.fingerprint.bgTemp === 'warm-cream') warnings.push(`warmCreamBgDrift (${audit.fingerprint.bgHex})`);
+  if (audit.fingerprint.blankSections.length > 0) warnings.push(`blankSections (${audit.fingerprint.blankSections.length})`);
+  if (audit.fingerprint.stillHiddenCount > 0) warnings.push(`stillHiddenAfterScroll (${audit.fingerprint.stillHiddenCount})`);
 
   const report = {
     url: targetUrl,
@@ -476,6 +543,7 @@ try {
   console.log(`Output: ${outDir}`);
   console.log(`  desktop: ${audit.desktop.innerWidth}x900  scrollH=${audit.desktop.scrollHeight}px  overflow=${audit.desktop.overflowPx}px  h1=${audit.desktop.h1Count}`);
   console.log(`  mobile:  ${mobile.innerWidth}x844  overflow=${mobile.overflowPx}px  smallTargets(<36px)=${mobile.smallTargets}`);
+  console.log(`  look:    bg=${audit.fingerprint.bgHex} (${audit.fingerprint.bgTemp})  accent=${audit.fingerprint.accentToken || 'n/a'}  hero=${audit.fingerprint.heroLayout}  display=${audit.fingerprint.displayFont || 'n/a'}`);
   console.log(`  media:   img=${audit.media.imgTotal} (broken=${audit.media.imgBroken.length})  svg=${audit.media.inlineSvgCount}  canvas=${audit.media.canvasCount}`);
   console.log(`  fonts:   loaded=[${audit.fonts.loaded.join(', ')}]`);
   console.log(`  reduced: trappedHidden=${reducedMotion.trappedHiddenCount}`);

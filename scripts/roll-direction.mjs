@@ -65,7 +65,7 @@ if (!subject) {
   console.error('Error: --subject "<wish>" is required (or use --stats).');
   process.exit(2);
 }
-const count = Math.max(1, Math.min(8, Number(opt('count', '3')) || 3));
+const count = Math.max(1, Math.min(8, Number(opt('count', '1')) || 1));
 const avoid = new Set(String(opt('avoid', '')).split(',').map((s) => s.trim()).filter(Boolean));
 const seedArg = opt('seed', '');
 
@@ -139,7 +139,7 @@ function candidates(axis, bias = new Set()) {
     .filter((o) => !avoid.has(o.id))
     .filter((o) => !(o.avoid || []).some((t) => tags.has(t)))
     .filter((o) => {
-      // light/paper default: dark palettes only for nocturnal/spatial subjects
+      // light neutral default: dark palettes only for nocturnal/spatial subjects
       if (axis === 'palette' && o.pol === 'dark' && !isDarkSubject) return false;
       return true;
     })
@@ -147,7 +147,9 @@ function candidates(axis, bias = new Set()) {
       const fit = o.fit || [];
       const hit = fit.filter((t) => tags.has(t)).length;
       const biasHit = fit.filter((t) => bias.has(t)).length; // coherence with the chosen archetype
-      const w = fit.length === 0 ? 1 : hit > 0 ? 2 + hit * 2 + biasHit : biasHit > 0 ? 0.6 + biasHit * 0.5 : 0.08; // off-tag wildcards stay possible but rare
+      let w = fit.length === 0 ? 1 : hit > 0 ? 2 + hit * 2 + biasHit : biasHit > 0 ? 0.6 + biasHit * 0.5 : 0.08; // off-tag wildcards stay possible but rare
+      // Counter automatic warm-cream drift on non-editorial/non-commerce wishes
+      if (axis === 'palette' && o.temp === 'warm' && !tags.has('editorial') && !tags.has('commerce')) w *= 0.45;
       return { o, w };
     });
 }
@@ -197,11 +199,14 @@ if (flag('json')) {
 }
 
 console.log(`Subject: ${subject}`);
-console.log(`Tags: ${[...tags].join(', ') || '(none)'} [${tagSource}]   (polarity default: ${isDarkSubject ? 'dark allowed' : 'light/paper'})`);
+console.log(`Tags: ${[...tags].join(', ') || '(none)'} [${tagSource}]   (polarity default: ${isDarkSubject ? 'dark allowed' : 'light neutral — pure/cool/chromatic first'})`);
 console.log(`Seed: ${seed}  (re-run with --seed <n> for a reproducible roll; omit for a fresh roll)\n`);
 roll.forEach((r, i) => {
   console.log(`## Direction ${String.fromCharCode(65 + i)}`);
-  for (const k of AXIS_KEYS) console.log(`- ${k}: **${r[k].id}** — ${r[k].label}`);
+  for (const k of AXIS_KEYS) {
+    const extra = k === 'palette' && r[k].temp ? ` [${r[k].pol}/${r[k].temp}]` : '';
+    console.log(`- ${k}: **${r[k].id}**${extra} — ${r[k].label}`);
+  }
   console.log('');
 });
-console.log('Next: pick the best-fitting direction (or mutate ONE axis), derive fresh palette values/fonts/easing yourself, and state the choice in 3–4 plain lines.');
+console.log('Next: COMMIT to this rolled direction (only re-roll or mutate ONE axis on a genuine tone/polarity clash), derive fresh palette values/fonts/easing yourself, and state the choice in 3–4 plain lines.');
