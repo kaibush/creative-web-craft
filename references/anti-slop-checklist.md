@@ -34,6 +34,7 @@ Evaluate the finished page like an experienced design & engineering jury: **Visu
 - [ ] **Industry-Swap Test**: If you swapped only the logo and copy for a completely unrelated domain, would this layout, palette, font pairing, and motion still fit unchanged? If yes, anchor deeper in the actual subject.
 - [ ] **Anti-Anchoring Check**: Were colors, fonts, easing physics, full-page skeleton, and follow-up steering chips derived fresh for *this* subject rather than copied from `references/`?
 - [ ] Does each section have a distinct visual rhythm and clear focal point (not identical stacked templates)?
+- [ ] **Aesthetic × Creativity balance**: Does the page combine genuine visual taste (typography, spacing, color discipline, crisp frozen frame) with a real subject-native creative surprise—neither a dry vertical PDF brochure nor a noisy gimmick?
 - [ ] **Concept coherence**: Do menu, intro, transitions, cursor, and footer share one metaphor (see [signature-catalog.md](./signature-catalog.md)), and is the page limited to ONE signature effect plus quiet micro-interactions (no effect-library stacking)?
 - [ ] Is there one memorable signature moment (and optionally a persistent motif or conceptual duality) rather than unfocused spectacle?
 - [ ] Is there generous negative space giving the signature centerpiece room to breathe?

@@ -20,7 +20,12 @@
     {"id": "herbarium-field-notes", "label": "Herbarium / field notes: pressed-specimen plates, handwritten annotations, ruled notebook", "fit": ["commerce", "play", "editorial", "civic"], "avoid": ["tool"]},
     {"id": "data-longform", "label": "Data journalism longform: annotated charts, scroll-driven explanation, footnote rail", "fit": ["editorial", "civic", "tool"]},
     {"id": "paper-craft-cutout", "label": "Paper-craft cut-out: stacked layers with real contact shadows, folds, die-cut shapes", "fit": ["play", "commerce", "event"]},
-    {"id": "workshop-ledger", "label": "Workshop ledger: handbills, stamps, price lists, ruled columns, maker's marks", "fit": ["commerce", "luxury", "editorial"]}
+    {"id": "workshop-ledger", "label": "Workshop ledger: handbills, stamps, price lists, ruled columns, maker's marks", "fit": ["commerce", "luxury", "editorial"]},
+    {"id": "tactile-hardware", "label": "Tactile physical instrument: rotary knobs, stepped detents, physical switches, LED dot-matrix readouts", "fit": ["tool", "nocturnal", "commerce", "play"]},
+    {"id": "windowed-os", "label": "Spatial desktop / windowed workspace: draggable specimen panes, compact dock, focus layering (clean mobile sheet fallback)", "fit": ["visual", "tool", "play", "commerce"], "avoid": ["civic"]},
+    {"id": "east-asian-vertical", "label": "East-Asian vertical & asymmetric editorial: vertical-rl display titles, marginal colophon stamps, calm horizontal reading", "fit": ["visual", "editorial", "commerce", "luxury", "civic"]},
+    {"id": "physics-playground", "label": "Playable physics stage: bounded 2D gravity, throwable/stackable cards or specimens paired with crisp static navigation", "fit": ["play", "event", "commerce", "visual"], "avoid": ["civic"]},
+    {"id": "cinema-scroll-stage", "label": "Cinematic scroll-scrubbed stage: scroll drives 3D rotation, exploded assembly, or frame-sequence progression", "fit": ["spatial", "luxury", "commerce", "visual", "nocturnal"]}
   ],
   "colorMode": [
     {"id": "restrained-neutral", "label": "Restrained neutral (85–95% ground + 0–1 accent hue)", "fit": ["visual", "tool", "civic", "luxury"]},
@@ -94,7 +99,10 @@
     {"id": "horizontal-lookbook", "label": "Vertical entry → long horizontal lookbook strip → vertical close", "fit": ["visual", "commerce", "luxury", "event"]},
     {"id": "playground-first", "label": "Hands-on toy first, explanation after; footer is a second toy", "fit": ["play", "tool", "commerce"]},
     {"id": "timeline-spine", "label": "Vertical spine timeline with alternating evidence cards", "fit": ["civic", "editorial", "luxury"]},
-    {"id": "chaptered-fullscreen", "label": "Full-screen chapters snapping between distinct environments", "fit": ["spatial", "event", "luxury", "visual"]}
+    {"id": "chaptered-fullscreen", "label": "Full-screen chapters snapping between distinct environments", "fit": ["spatial", "event", "luxury", "visual"]},
+    {"id": "pannable-canvas-world", "label": "2D pannable/zoomable exploration canvas with corner minimap and list-view toggle", "fit": ["visual", "luxury", "play", "commerce"]},
+    {"id": "desktop-window-shell", "label": "Calm desktop shell: interactive icon/index triggers open draggable specimen windows (stacked cards on mobile)", "fit": ["visual", "tool", "play", "commerce"], "avoid": ["civic"]},
+    {"id": "vertical-colophon-flow", "label": "Vertical-rl masthead & asymmetric full-bleed plates → calm horizontal notes → colophon stamp", "fit": ["visual", "editorial", "commerce", "luxury"]}
   ],
   "effect": [
     {"id": "curtain-menu", "label": "Curtain clip-reveal menu with masked-line link stagger"},
@@ -131,7 +139,11 @@
     {"id": "topographic-field", "label": "Procedural topographic / flow-field background", "fit": ["spatial", "tool", "civic", "visual"]},
     {"id": "local-status-pill", "label": "Live local-clock / coordinate / availability chip", "fit": ["visual", "tool", "civic", "luxury"]},
     {"id": "webgl-stage", "label": "Real-time WebGL/shader stage for one spatial artifact", "fit": ["spatial", "nocturnal", "luxury", "commerce"]},
-    {"id": "compare-slider", "label": "Before/after divider with keyboard support", "fit": ["visual", "tool", "commerce"]}
+    {"id": "compare-slider", "label": "Before/after divider with keyboard support", "fit": ["visual", "tool", "commerce"]},
+    {"id": "svg-optical-displacement", "label": "SVG feTurbulence/feDisplacementMap liquid or heat distortion settling cleanly to 0 at rest", "fit": ["visual", "event", "spatial", "luxury", "editorial"]},
+    {"id": "rotary-dial-control", "label": "Tactile rotary dial / hardware switch driving a live page parameter with stepped detents", "fit": ["tool", "nocturnal", "commerce", "play"]},
+    {"id": "scratch-or-develop-reveal", "label": "Interactive scratch-off canvas or darkroom exposure develop reveal (with reveal-all button)", "fit": ["visual", "commerce", "play", "event", "luxury"]},
+    {"id": "3d-turntable-specimen", "label": "Interactive 3D turntable / sculpted lighting stage for one hero physical object", "fit": ["commerce", "luxury", "spatial", "visual"]}
   ],
   "motion": [
     {"id": "taut-mechanical", "label": "Taut mechanical: crisp decel, no overshoot, 120–240ms", "fit": ["tool", "nocturnal", "civic"]},

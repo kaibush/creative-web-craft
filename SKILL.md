@@ -10,7 +10,7 @@ description: >-
 
 # Creative Web Craft
 
-Build web pages that feel **authored**, not assembled from a default template. High visual craft comes from three aligned decisions: a sharp aesthetic point of view, tactile surface and typographic detail, and restrained, physically coherent motion.
+Build web pages that balance **aesthetic authority** (sharp point of view, typography, color & temperature discipline, negative space, strong frozen frames) with **genuine creative originality** (unexpected spatial paradigms, tactile physics, optical/3D rendering, and playable craft)—never sacrificing taste for gimmicks, and never letting restraint flatten a page into a dry vertical brochure.
 
 ## Wish-Driven Mode (Short / Vague Prompts)
 Users often give a single-sentence wish (e.g., "make a personal portfolio", "build a cool product homepage", "帮我做个有创意的落地页") without design jargon. **Own the creative direction yourself**:
@@ -56,13 +56,13 @@ Answer these **six** points briefly before scaffolding layout:
 - **Polarity & First Paint**: If supporting light/dark themes, decide the theme before first paint in an inline `<head>` script and sync `<meta name="theme-color">` to eliminate flash.
 
 ### 3. Compose Rhythm, Real Media & Living Proof
-- **Vary the Hero & Break the Fixed Page Skeleton**: Pick both a **hero composition** and a **full-page reading-flow skeleton** from [aesthetic-directions.md](./references/aesthetic-directions.md) (do **not** default to `left headline + right framed card` above the fold or `hero → stage → bento → table → CTA` below it). Vary scale, alignment, and column count between consecutive sections, and never stack identical centered 3-card rows.
+- **Vary the Hero, Paradigm & Page Skeleton**: Pick both a **hero composition** and a **full-page reading-flow skeleton** from [aesthetic-directions.md](./references/aesthetic-directions.md) — or break out of vertical marketing stacks altogether with a subject-native paradigm from [creative-paradigms.md](./references/creative-paradigms.md) (tactile hardware panel, windowed desktop workspace, pannable canvas, bounded physics stage, scroll-scrubbed cinema, or East-Asian vertical editorial). Never default to `left headline + right framed card` above the fold or `hero → stage → bento → table → CTA` below it. Vary scale, alignment, and column count between consecutive sections, and never stack identical centered 3-card rows.
 - **Authentic Media Over Fake Placeholders**: Consult [media-and-assets.md](./references/media-and-assets.md). Never use crude inline SVG rectangles/scenes to stand in for real photography, interiors, ceramics, food, or physical products—use real/generated photography, cohesive framing, and explicit `aspect-ratio`, reserving procedural Canvas/WebGL/SVG for genuinely abstract, technical, or interactive artifacts.
 - **Prefer Real Client-Side Mechanics**: Where lightweight web APIs fit (e.g., Web Audio synthesis, live search/filter, keyboard shortcuts, drag manipulation, URL/`localStorage` state), build working interactions with complete default/empty/loading/error/focus states—see [engineering-craft.md](./references/engineering-craft.md).
 - **Spacing Discipline**: Use generous negative space around headlines and focal artifacts; tighten spacing inside dense data, code, or control groups to create clear visual contrast.
 
 ### 4. Choreograph Motion & Stack With Restraint
-Consult [motion-vocabulary.md](./references/motion-vocabulary.md) for easing physics, entrance alternatives, scroll mechanics, and stack budgets, [effect-patterns.md](./references/effect-patterns.md) and [signature-catalog.md](./references/signature-catalog.md) (award-tier mechanism menu, subject-to-effect matching, and the implementation contract) when choosing a signature interactive centerpiece. Stick to a **motion budget**:
+Consult [motion-vocabulary.md](./references/motion-vocabulary.md) for easing physics, entrance alternatives, scroll mechanics, and stack budgets, [effect-patterns.md](./references/effect-patterns.md), [signature-catalog.md](./references/signature-catalog.md), and [creative-craft-recipes.md](./references/creative-craft-recipes.md) (SVG optical filters, lightweight WebGL/3D, 2D physics, Web Audio micro-sound, playable micro-toys) when choosing and building the signature interactive centerpiece. Stick to a **motion budget**:
 - **1** coherent easing family derived from the subject's physical weight (mechanical, editorial, shutter, spring, stepped, or continuous—do not copy one default curve everywhere).
 - **1–2** signature motion mechanics tailored to the centerpiece rather than recycling the same reveal + scroll recipe on every site.
 - **Right-Sized Tech Stack**: Use pure CSS/DOM first; reach for timeline engines (e.g., GSAP/Anime.js), smooth inertia scroll (e.g., Lenis), vector state machines (e.g., Rive), or real-time 3D/shaders (e.g., Three.js/WebGL) *only* when the signature concept genuinely benefits.
