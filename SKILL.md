@@ -20,6 +20,13 @@ Users often give a single-sentence wish (e.g., "make a personal portfolio", "bui
 4. Briefly state your chosen creative direction in **3–4 plain lines** (no heavy jargon), then **immediately build it**.
 5. At the end of your reply, offer **3–4 ultra-short steering chips** tailored dynamically to *this* page's subject and creative trade-offs (varying tone, polarity, interactivity, density, or narrative angle — never repeat a canned list of labels).
 
+## Existing-Project Redesign Mode (Overhauling an Existing Page)
+When the user drops an existing repository and asks to beautify, upgrade, or redesign its homepage (even with a vague one-liner):
+1. **Preserve function, not mediocre design**: Audit the stack, routes/links/CTAs, auth/API/data bindings, i18n keys, and real brand assets first—never break working logic, navigation, or inner pages. Unless the user explicitly asks for a light polish ("微调/别大改"), **commit to a bold visual & structural overhaul** rather than timid padding tweaks.
+2. **Capture Before & Diagnose**: When a dev server + browser are available, capture a **Before** screenshot via `scripts/verify-page.mjs`, note the 3–4 biggest visual/UX bottlenecks, and state your overhaul plan in 3–4 plain lines.
+3. **Roll Boldly, Pin Only Hard Constraints**: Run `roll-direction.mjs --count 1` to escape the old page's layout and habits—use `--pin` *only* for non-negotiable brand locks (e.g., an established brand hue or dark-only instrument context), letting `paradigm`, `hero`, `skeleton`, `type`, and `effect` transform boldly. Scope new styles cleanly to the page (or upgrade shared tokens deliberately without breaking inner routes).
+4. **Verify Build + Before/After**: Run the project's build/typecheck plus `verify-page.mjs` on the live dev server, confirm zero console/runtime errors, and finish with 3–4 dynamic steering chips (including both bolder and calmer pivots).
+
 ### Translating Plain-Language Feedback
 | User Says | Design & Motion Adjustment |
 | :--- | :--- |
