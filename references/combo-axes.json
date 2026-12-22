@@ -20,12 +20,25 @@
     {"id": "herbarium-field-notes", "label": "Herbarium / field notes: pressed-specimen plates, handwritten annotations, ruled notebook", "fit": ["commerce", "play", "editorial", "civic"], "avoid": ["tool"]},
     {"id": "data-longform", "label": "Data journalism longform: annotated charts, scroll-driven explanation, footnote rail", "fit": ["editorial", "civic", "tool"]},
     {"id": "paper-craft-cutout", "label": "Paper-craft cut-out: stacked layers with real contact shadows, folds, die-cut shapes", "fit": ["play", "commerce", "event"]},
-    {"id": "workshop-ledger", "label": "Workshop ledger: handbills, stamps, price lists, ruled columns, maker's marks", "fit": ["commerce", "luxury", "editorial"]},
-    {"id": "tactile-hardware", "label": "Tactile physical instrument: rotary knobs, stepped detents, physical switches, LED dot-matrix readouts", "fit": ["tool", "nocturnal", "commerce", "play"]},
-    {"id": "windowed-os", "label": "Spatial desktop / windowed workspace: draggable specimen panes, compact dock, focus layering (clean mobile sheet fallback)", "fit": ["visual", "tool", "play", "commerce"], "avoid": ["civic"]},
-    {"id": "east-asian-vertical", "label": "East-Asian vertical & asymmetric editorial: vertical-rl display titles, marginal colophon stamps, calm horizontal reading", "fit": ["visual", "editorial", "commerce", "luxury", "civic"]},
-    {"id": "physics-playground", "label": "Playable physics stage: bounded 2D gravity, throwable/stackable cards or specimens paired with crisp static navigation", "fit": ["play", "event", "commerce", "visual"], "avoid": ["civic"]},
-    {"id": "cinema-scroll-stage", "label": "Cinematic scroll-scrubbed stage: scroll drives 3D rotation, exploded assembly, or frame-sequence progression", "fit": ["spatial", "luxury", "commerce", "visual", "nocturnal"]}
+    {"id": "workshop-ledger", "label": "Workshop ledger: handbills, stamps, price lists, ruled columns, maker's marks", "fit": ["commerce", "luxury", "editorial"]}
+  ],
+  "paradigm": [
+    {"id": "tactile-hardware", "label": "Tactile physical instrument: rotary knobs, stepped detents, switches, LED/dot-matrix readouts", "fit": ["tool", "nocturnal", "commerce", "play"]},
+    {"id": "windowed-os", "label": "Spatial desktop / windowed workspace: draggable specimen panes, compact dock, focus layering (stacked cards on mobile)", "fit": ["visual", "tool", "play", "commerce"], "avoid": ["civic"]},
+    {"id": "pannable-canvas", "label": "2D pannable/zoomable exploration canvas with corner minimap and list-view toggle", "fit": ["visual", "luxury", "play", "commerce"], "avoid": ["civic"]},
+    {"id": "physics-stage", "label": "Bounded playable physics stage: gravity, throwable/stackable cards paired with crisp static nav", "fit": ["play", "event", "commerce", "visual"], "avoid": ["civic"]},
+    {"id": "cinema-scroll-stage", "label": "Cinematic scroll-scrubbed stage: scroll drives 3D rotation, exploded assembly, or frame-sequence progression", "fit": ["spatial", "luxury", "commerce", "visual", "nocturnal"]},
+    {"id": "east-asian-vertical", "label": "East-Asian vertical & asymmetric editorial: vertical-rl titles, colophon stamps, calm horizontal reading", "fit": ["visual", "editorial", "commerce", "luxury", "civic"]},
+    {"id": "split-live-dual", "label": "Split-pane live dual-world: hard 50/50 or 40/60 seam where both halves react to each other in real time", "fit": ["tool", "visual", "commerce", "editorial", "luxury"]},
+    {"id": "horizontal-exhibition", "label": "Horizontal continuous exhibition / filmstrip: wheel/drag gallery wall with native vertical mobile fallback", "fit": ["visual", "luxury", "commerce", "event"]},
+    {"id": "3d-spatial-diorama", "label": "3D spatial room or object turntable with clickable hotspots and studio lighting", "fit": ["spatial", "commerce", "luxury", "visual", "nocturnal"]},
+    {"id": "interactive-book", "label": "Interactive book / folded broadsheet: spread-by-spread pagination, spine gutter, running folios, keyboard page turns", "fit": ["editorial", "luxury", "civic", "commerce"]},
+    {"id": "command-palette-surface", "label": "Command-palette / keyboard-first surface: ⌘K spotlight bar + instant live filtering and previews", "fit": ["tool", "nocturnal", "civic", "editorial"]},
+    {"id": "living-archive-matrix", "label": "Living archive / filterable specimen matrix: multi-facet filters, density/scale slider, shared-element zoom", "fit": ["visual", "commerce", "editorial", "civic", "luxury"]},
+    {"id": "node-constellation", "label": "Node-graph / connected constellation: hairline-linked spatial map with cluster filter and slide-over dossier", "fit": ["tool", "spatial", "editorial", "civic", "visual"]},
+    {"id": "kinetic-poster-stage", "label": "Kinetic poster / reactive type stage: oversized interactive letterforms fill viewport, details in clean drawer", "fit": ["event", "visual", "editorial", "play"]},
+    {"id": "light-table-desk", "label": "Darkroom / light-table inspection desk: contact sheet, movable loupe magnifier, crop marks, compare toggles", "fit": ["visual", "luxury", "commerce", "tool"]},
+    {"id": "classic-editorial-scroll", "label": "High-craft asymmetric vertical scroll with varied section cadences and one focal interactive centerpiece"}
   ],
   "colorMode": [
     {"id": "restrained-neutral", "label": "Restrained neutral (85–95% ground + 0–1 accent hue)", "fit": ["visual", "tool", "civic", "luxury"]},

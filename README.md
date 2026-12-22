@@ -13,9 +13,9 @@ creative-web-craft/
 │   ├── aesthetic-directions.md        # 6 套美学方向 + 色彩推导矩阵 + 首屏构图/文案语气/整页骨架 + 中英混排
 │   ├── motion-vocabulary.md           # 缓动物理区间 + 入场/滚动/微交互/转场 + 技术栈与性能预算
 │   ├── effect-patterns.md             # 7 大交互与渲染效果模式（抖动/ASCII/材质/光边/画廊/场等）
-│   ├── combo-axes.json                # 12 条独立设计轴（含色彩策略/色温平衡，彻底打破暖米黄编辑部趋同）
+│   ├── combo-axes.json                # 13 条独立设计轴（含 16 种空间范式 + 色彩策略/色温平衡）
 │   ├── signature-catalog.md           # 获奖级模式目录：菜单/文字/开场/滚动/转场/画廊/光标/物理玩具 + 题材匹配 + 实现契约
-│   ├── creative-paradigms.md          # 兼顾审美与创意：6 套非竖排网页范式（拟物硬件/桌面OS/无限画布/物理游乐场/滚动画轴/东亚纵排）
+│   ├── creative-paradigms.md          # 兼顾审美与创意：15 套非竖排空间范式（硬件/桌面OS/画布/物理/画轴/纵排/双栏/横展/3D/翻书/命令板/矩阵/星图/动态海报/灯箱）
 │   ├── creative-craft-recipes.md      # 纯机制渲染与交互配方（SVG光学滤镜/WebGL与3D展台/2D物理/Web Audio微音效/可玩微玩具+灵感素材图谱）
 │   ├── media-and-assets.md            # 真实影像 vs 程序化图形 vs SVG 决策、生图与调色策略
 │   ├── engineering-craft.md           # 现代 CSS 原语 + 真交互状态机 + 存量项目/业务 UI + 可视化与无障碍
