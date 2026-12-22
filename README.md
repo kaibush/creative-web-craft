@@ -13,11 +13,14 @@ creative-web-craft/
 │   ├── aesthetic-directions.md        # 6 套美学方向 + 色彩推导矩阵 + 首屏构图/文案语气/整页骨架 + 中英混排
 │   ├── motion-vocabulary.md           # 缓动物理区间 + 入场/滚动/微交互/转场 + 技术栈与性能预算
 │   ├── effect-patterns.md             # 7 大交互与渲染效果模式（抖动/ASCII/材质/光边/画廊/场等）
+│   ├── combo-axes.json                # 11 条独立设计轴（20 原型×16 配色×14 字体×12 首屏×12 骨架×35 效果…≈1.16 万亿组合）
+│   ├── signature-catalog.md           # 获奖级模式目录：菜单/文字/开场/滚动/转场/画廊/光标/物理玩具 + 题材匹配 + 实现契约
 │   ├── media-and-assets.md            # 真实影像 vs 程序化图形 vs SVG 决策、生图与调色策略
 │   ├── engineering-craft.md           # 现代 CSS 原语 + 真交互状态机 + 存量项目/业务 UI + 可视化与无障碍
 │   └── anti-slop-checklist.md         # 去模板味/去锚定审校清单 + 新灵感蒸馏模板
 ├── scripts/
-│   └── verify-page.mjs                # 零依赖 Chrome CDP 多视口截图与 DOM/对比度/溢出/动效自检脚本
+│   ├── verify-page.mjs                # 零依赖 Chrome CDP 多视口截图与 DOM/对比度/溢出/动效自检脚本
+│   └── roll-direction.mjs             # 按一句话题材自动抽取 N 套互不重复且题材相容的设计方向候选（支持 --seed/--avoid/--json）
 ├── install.sh                         # 一键安装 / 软链接 / 卸载脚本
 └── update.sh                          # 安全 fast-forward 更新脚本
 ```
