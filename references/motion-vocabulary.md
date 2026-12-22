@@ -8,59 +8,43 @@ Great motion feels **inevitable and physical**, never noisy. Choose one easing f
 3. **Never trap content**: Staged reveals must include a safe fallback (e.g., CSS-only baseline visibility if JS fails, or a short timeout release).
 4. **Pointer scoping**: Wrap hover and custom cursor behavior in `@media (hover: hover) and (pointer: fine)` so touch devices stay crisp.
 
-## Easing Family Reference
-| Feel | Curve | Typical Duration | Best For |
+## Easing Family Reference (Vary by Archetype — Do Not Reuse One House Curve)
+Pick **one** physical character suited to the subject and derive custom control points inside its range:
+
+| Feel | Curve Character / Control Range | Typical Duration | Best For |
 | :--- | :--- | :--- | :--- |
-| Crisp UI | `cubic-bezier(0.33, 1, 0.68, 1)` | `140–220ms` | Toggles, chevrons, tabs, pills, border glows |
-| Editorial Decel | `cubic-bezier(0.22, 1, 0.36, 1)` | `420–750ms` | Section reveals, masked lines, drawer curtains |
-| Expressive Snap | `cubic-bezier(0.16, 1, 0.3, 1)` | `500–850ms` | Hero entrances, image shutter wipes, view morphs |
-| Micro Spring | `cubic-bezier(0.34, 1.4, 0.64, 1)` | `260–420ms` | Tactile buttons, magnetic detents, badge pops |
+| **Taut Mechanical** | Crisp decel, zero overshoot (`x1 ∈ [0.25, 0.4]`, `y2 ∈ [0.95, 1.0]`) | `120–240ms` | Instrument UIs, toggles, tabs, technical readouts |
+| **Weighted Editorial** | Smooth long settle (`x1 ∈ [0.18, 0.28]`, `x2 ∈ [0.28, 0.42]`, `y2 = 1`) | `420–780ms` | Print-inspired reveals, drawers, manifesto bands |
+| **Expressive Shutter** | Strong initial pull, poised brake (`x1 ∈ [0.12, 0.2]`, `x2 ∈ [0.2, 0.35]`, `y2 = 1`) | `500–880ms` | Gallery entrances, image curtains, view morphs |
+| **Damped Spring** | Gentle overshoot (`y2 ∈ [1.15, 1.45]`) or physics spring | `260–460ms` | Tactile buttons, magnetic detents, playful toys |
+| **Stepped / Hard Cut** | `steps(n)` or instant swap (`0–80ms`) | `0–220ms` | Neo-brutalist posters, brutalist hover inversions |
 
 ---
 
 ## Modular Motion Families
 
-### 1. Entrance & Staggered Reveal (Font-Gated)
-Wait briefly for key webfonts (with a timeout fallback) so headlines never jump mid-animation, then choreograph sections with a subtle vertical shift + opacity or `clip-path` wipe.
+### 1. Entrance Idioms (Rotate — Don't Default to Fade-Up Every Time)
+Choose an entrance mechanic that matches the archetype, and gate staged reveals safely (brief font-ready wait with timeout fallback + CSS baseline visibility so content never traps invisible):
+- **Stillness / Instant Presence**: Let strong typography and imagery appear immediately with zero entrance delay; reserve motion strictly for interaction.
+- **Clip-path Shutter Wipe**: Reveal plates or headings vertically/horizontally from a hard rule (`inset(...)`).
+- **Baseline Line Mask**: Slide text inside a clipped line container so type emerges cleanly from a baseline.
+- **Subtle Offset / Scale Settle**: Gentle vertical/horizontal translation or micro-scale settle paired with opacity, staggered `40–80ms` (total stagger capped `~500ms`).
+- **Continuous Scroll Arrival**: Progressive native CSS `animation-timeline: view()` shift or opacity reveal for non-critical below-the-fold frames.
 
-```css
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity var(--dur-slow) var(--ease-out),
-              transform var(--dur-slow) var(--ease-out);
-}
-[data-reveal].is-in {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal] { opacity: 1; transform: none; transition: none; }
-}
-```
-Tip: Stagger siblings by `45–80ms` using `transition-delay: calc(var(--i) * 60ms)`. Cap total stagger so the user never waits more than `~500ms` to read a section.
+Always include a reduced-motion escape hatch (`@media (prefers-reduced-motion: reduce)`) that immediately resolves opacity, transform, clip-path, and stagger delays to their resting state.
 
 ### 2. Scroll-Linked Choreography
-- **Low-cost reveals**: Use `IntersectionObserver` (`threshold: 0.12`, unobserve after reveal).
+Choose at most one focal scroll mechanic:
 - **Sticky narrative stage**: Keep a visual frame `position: sticky` in one column while explanatory steps scroll past in the other, smoothly cross-fading or scrubbing state.
-- **Native CSS scroll-driven progress** (progressive enhancement):
-```css
-@supports (animation-timeline: scroll()) {
-  .scroll-progress {
-    transform-origin: left center;
-    animation: grow-x linear both;
-    animation-timeline: scroll();
-  }
-  @keyframes grow-x { from { scale: 0 1; } to { scale: 1 1; } }
-}
-```
+- **Progressive edge/axis indicator**: Drive a hairline rule, section counter, or subtle frame scale via `animation-timeline: scroll()` (progressive enhancement) so progress feels physical without hijacking scroll.
+- **Threshold reveal**: Trigger one-shot section transitions via `IntersectionObserver` and unobserve immediately after entering view.
 
 ### 3. Hover & Micro-Interactions
 Choose one signature link/button language and reuse it consistently:
 - **Directional underline sweep**: `background-size: 0% 1px → 100% 1px` or `scaleX` pseudo-element reversing `transform-origin` on exit.
 - **Magnetic pull (sparingly on 1–2 primary CTAs)**: Track offset inside pointer bounds and smoothly lerp `translate3d(dx * 0.2, dy * 0.2, 0)`; reset on `pointerleave`.
 - **Spotlight hairline border**: Update `--mx` / `--my` CSS vars on pointer move to softly illuminate a card's `1px` border mask.
-- **State morph / icon rotate**: Smooth `rotate` + subtle `translate` on arrows and disclosures (`160ms`).
+- **State morph / icon rotate**: Smooth `rotate` + subtle `translate` on arrows and disclosures (`120–220ms`).
 
 ### 4. Kinetic Typography
 - **Masked line reveal**: Wrap each line in `overflow: clip` and slide the inner span from `translateY(105%)` to `0`.

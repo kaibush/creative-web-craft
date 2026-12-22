@@ -3,10 +3,12 @@
 Use this checklist to catch generic, forgettable, or over-animated patterns before shipping.
 
 ## Common Template Smells to Eliminate
+- [ ] **Skill-example anchoring ("new house template")**: Literal hex codes, font trios, easing curves, section sequences (`Hero → Stage → Bento → Table → CTA`), `left-text / right-card` hero clones, two-line poetic comma+period slogans, texture classes, or canned steering chips lifted instead of derived from the subject.
 - [ ] **Default AI hue traps**: Unmotivated purple/indigo/violet glow gradients, matrix/neon/acid greens on dark canvases, or recycled orange/amber/terracotta accents unrelated to the subject.
+- [ ] **Over-corrected 3-color cage**: Collapsing every unrelated site into monochrome + cobalt/crimson/ice-blue when the subject invites a different muted, authentic pigment across the color wheel.
 - [ ] **Weak neutral backbone**: Competing saturated fills or multi-hue mesh blurs instead of letting neutral surfaces, crisp typography, and `1px` hairlines carry 85–95% of the visual weight.
 - [ ] **Copy-paste grid**: Endless identical centered 3-column rounded cards with identical icon + title + 2-line caption.
-- [ ] **Flat fake visuals**: Static gray placeholder rectangles or stretched stock screenshots where a live interactive DOM/SVG mockup could sit.
+- [ ] **Fake or mismatched media**: Crude hand-drawn SVG scenes standing in for photography, interiors, ceramics, food, or physical products—or static gray boxes / unverified broken image URLs.
 - [ ] **Generic copy**: Buzzword headlines ("Next-gen", "Revolutionize", "Seamless experience", "Unleash your potential") instead of concrete, specific, rhythmic claims.
 - [ ] **Heavy shadows & blurry glass**: Oversized blurred shadows or milky `backdrop-filter` stacked on every element instead of crisp `1px` hairlines and surface stepping.
 - [ ] **Animation soup**: Every element bouncing, fading, rotating, and parallaxing with mismatched easing curves.
@@ -28,6 +30,8 @@ Evaluate the finished page like an experienced design & engineering jury: **Visu
 - [ ] Are numbers tabular (`tabular-nums`) and CJK line heights comfortable (`1.65–1.85`)?
 
 ### Composition & Concept Originality (~20%)
+- [ ] **Industry-Swap Test**: If you swapped only the logo and copy for a completely unrelated domain, would this layout, palette, font pairing, and motion still fit unchanged? If yes, anchor deeper in the actual subject.
+- [ ] **Anti-Anchoring Check**: Were colors, fonts, easing physics, full-page skeleton, and follow-up steering chips derived fresh for *this* subject rather than copied from `references/`?
 - [ ] Does each section have a distinct visual rhythm and clear focal point (not identical stacked templates)?
 - [ ] Is there one memorable signature moment (and optionally a persistent motif or conceptual duality) rather than unfocused spectacle?
 - [ ] Is there generous negative space giving the signature centerpiece room to breathe?
@@ -39,19 +43,20 @@ Evaluate the finished page like an experienced design & engineering jury: **Visu
 - [ ] Are heavy assets (3D models, videos, large textures) compressed, lazy-loaded, and paused when off-screen?
 - [ ] Does `prefers-reduced-motion: reduce` render every section immediately legible?
 
-### Content & Copy (~10%)
-- [ ] Are headlines specific, concrete, and rhythmic (zero vague filler buzzwords)?
-- [ ] Does every interactive widget or visual asset serve the story rather than acting as decoration?
+### Content, Media & Copy (~10%)
+- [ ] Are headlines written in a voice native to *this* subject (avoiding recycled two-line poetic slogans or buzzword filler)?
+- [ ] Are photography/physical subjects represented by real or generated cohesive imagery (with `aspect-ratio`, `alt`, and clean crops) rather than fake SVG stand-ins?
+- [ ] Does every interactive widget, chart, or visual asset serve the story with real client-side behavior where feasible (and labeled axes/units on data charts)?
 
 ### Verification
-- [ ] Zero console errors or broken asset links.
-- [ ] All interactive toggles, tabs, menus, and hover states work cleanly.
-- [ ] If visually previewed (browser/screenshot), spacing, clipping, and contrast passed a real visual inspection.
+- [ ] Run `scripts/verify-page.mjs` (when Node 22+ & Chrome/Chromium are available) and resolve all hard errors (`pageErrors`, `consoleErrors`, broken `<img>`, overflow, `prefers-reduced-motion` hidden traps).
+- [ ] Visually inspect `desktop.png`, `full.png`, and `mobile.png` for dead zones, cramped micro-cards, orphan headline wraps, contrast, and clipped overlays—refine at least once.
+- [ ] Complete document metadata (`lang`, `<title>`, viewport, description, favicon, `theme-color`, `og:*`) and accessible controls (`:focus-visible`, `aria-label`, touch targets).
 
 ---
 
 ## Template: Distilling a New Reference Site Into This Skill
-When you spot an inspiring site, gallery entry, or interaction demo, fill out this brand-free card and merge the reusable insights into `aesthetic-directions.md` or `motion-vocabulary.md`:
+When you spot an inspiring site, gallery entry, or interaction demo, fill out this brand-free card and merge the reusable insights into `aesthetic-directions.md`, `motion-vocabulary.md`, or `effect-patterns.md`:
 
 ```markdown
 ### Pattern: <Short Descriptive Name>

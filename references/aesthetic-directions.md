@@ -1,106 +1,137 @@
 # Aesthetic Directions & Token Systems
 
-Pick **one primary direction** per project. Combining too many aesthetics flattens character into noise.
+Pick **one primary direction** per project. Combining too many aesthetics flattens character into noise. **Important:** Treat every description below as a *structural principle*, not a copy-paste swatch or font kit—derive fresh colors, fonts, curves, and layouts from the project's actual subject.
 
 ## Core Archetypes
 
 ### 1. Editorial / Print-Inspired Precision
-Best for developer tools, writing platforms, essays, documentation-first products, indie software.
-- **Palette**: Crisp alabaster/stone (`#f5f6f7`) or quiet natural paper (`#f4f2ed`) paired with deep charcoal ink (`#111214`), or ink-black (`#0b0c0e`) in night mode. Stay pure monochrome or add one restrained ink accent (e.g., deep cobalt, prussian blue, or oxblood—never default orange/terracotta).
-- **Typography**: Optical editorial serif display + clean grotesque/humanist body + monospace for metrics, shortcuts, and metadata.
-- **Surface**: Subtle architectural hatch, dot-grid, or paper grain; razor-thin `1px` rules separating sections; minimal border radius (`4px–12px`).
-- **Motion**: Crisp, deliberate, ink-on-paper pacing (`cubic-bezier(0.22, 1, 0.36, 1)`).
+Best for developer tools, writing platforms, essays, documentation-first products, indie software, independent publishing.
+- **Palette**: Light matte paper or quiet architectural off-white paired with deep ink (dark ink-ground only for explicit night reading modes). Pure monochrome or one restrained print-ink hue derived from the subject (e.g., iron-gall blue, pine green, plum, sepia-umber, deep burgundy—avoid unmotivated generic orange).
+- **Typography**: Optical editorial serif display + readable grotesque or humanist body + optional monospace for metrics, shortcuts, and metadata.
+- **Surface**: Uncoated paper feel, faint drafting/baseline rules, or pure flat planes; razor-thin `1px` rules separating sections; crisp subtle corners (`4px–12px` or square).
+- **Motion**: Deliberate, ink-on-paper deceleration with calm settling and zero bounce.
 
 ### 2. Technical / Instrument UI
-Best for infrastructure, AI tooling, audio/video tools, observability, hardware-adjacent products.
-- **Palette**: Neutral charcoal, graphite, or anodized aluminum (dark or crisp light) with stepped elevation (`L0 → L1 → L2`), crisp muted borders, and **one clinical, understated functional accent** (ice blue, crisp silver-white, steel cyan, or muted crimson—avoid cliché matrix/acid greens or amber-on-black unless simulating vintage hardware).
-- **Typography**: Tight-tracked neo-grotesque headlines + tabular monospace numerals (`font-variant-numeric: tabular-nums`) + hairline coordinate labels.
-- **Surface**: Faint grid lines, subtle inner highlights (`inset 0 1px 0 rgba(255,255,255,0.06)`), crisp panel dividers, live readouts or interactive mini-consoles.
-- **Motion**: Mechanical, snappy, zero-overshoot transitions (`140ms–260ms`).
+Best for infrastructure, AI tooling, audio/video tools, observability, hardware-adjacent products, scientific tools.
+- **Palette**: Matte neutral metal, mineral gray, slate, or anodized dark/light surfaces with stepped elevation (`L0 → L1 → L2`), crisp muted dividers, and **one clinical functional accent** grounded in the instrument's domain (avoid cliché matrix/acid greens or amber-on-black unless simulating vintage hardware).
+- **Typography**: Tight-tracked neo-grotesque or technical grotesk headlines + tabular numerals (`font-variant-numeric: tabular-nums`) + sparse coordinate/status metadata.
+- **Surface**: Optional faint drafting grid or ruled ticks, subtle inner rim light on raised panels, crisp dividers, live readouts or interactive mini-consoles.
+- **Motion**: Mechanical, taut, zero-overshoot transitions with short settle times.
 
 ### 3. Gallery / High-Fashion Minimal
-Best for creative studios, portfolios, photography, architecture, luxury objects.
-- **Palette**: Near-monochrome canvas with vast negative space; **default to white / cold gallery gray** for photography, architecture, and daylight work, reserving deep obsidian for night, cinema, or darkroom subjects. Let imagery or one sculptural object carry all color.
-- **Typography**: Extreme scale contrast (oversized display type vs. quiet `11px–13px` tracked uppercase captions).
-- **Surface**: Flat planes, full-bleed imagery, edge-aligned index numbers, zero decorative chrome.
-- **Motion**: Slow, fluid easing, clip-path wipes, subtle scroll parallax, image reveal curtains.
+Best for creative studios, portfolios, photography, architecture, luxury objects, exhibitions.
+- **Palette**: Near-monochrome canvas with vast negative space; **default to daylight white or gallery neutral** for photography, architecture, and physical work, reserving deep darks strictly for night, cinema, or darkroom subjects. Let imagery or one sculptural object carry the color.
+- **Typography**: Extreme scale contrast (expressive oversized display vs. quiet small tracked captions or index tags).
+- **Surface**: Flat planes, full-bleed or asymmetric plates, edge-aligned index numbers, zero decorative chrome.
+- **Motion**: Slow, poised transitions, shutter/clip reveals, restrained scroll depth.
 
 ### 4. Neo-Brutalist / Swiss Poster
-Best for cultural events, design experiments, music, creative campaigns, bold launches.
-- **Palette**: High-contrast duotone (e.g., stark black & white, cobalt & paper, crimson & bone) or disciplined Swiss primaries on raw light/dark ground—never muddy gradients.
-- **Typography**: Oversized heavy grotesque or condensed display; tight leading (`0.88–0.98`), intentional grid-breaking overlap.
-- **Surface**: Exposed structural grid, thick solid borders or sharp `0px` corners, hard offset fills instead of blurred shadows, marquee/index strips.
-- **Motion**: Direct, punchy steps or spring snaps; bold hover inversions (instant background/ink swap).
+Best for cultural events, design experiments, music, creative campaigns, festivals, bold launches.
+- **Palette**: High-contrast duotone or disciplined primary/mineral pairing on a raw light or dark ground—choose hues from the event or subject itself rather than repeating one default red/blue, and avoid muddy gradients.
+- **Typography**: Oversized heavy grotesque, condensed display, or expressive slab; tight leading (`0.88–0.98`), intentional grid-breaking overlap.
+- **Surface**: Exposed structural grid, thick solid rules or sharp `0px` corners, hard offset fills instead of blurred shadows, marquee/index strips.
+- **Motion**: Direct, punchy steps or taut snaps; crisp hover inversions (instant background/ink swap).
 
 ### 5. Atmospheric / Spatial Canvas
-Best for flagship product launches, WebGL/shader experiments, immersive storytelling, gaming.
-- **Palette**: Deep **tonal** ambient fields (obsidian, midnight navy, slate-charcoal, deep espresso, or architectural fog) shaped by single-hue lightness shifts and crisp white/silver specular lighting—**explicitly avoid** purple/violet/indigo-to-cyan SaaS glow gradients.
-- **Typography**: Crisp high-legibility sans or sculpted serif floating cleanly above atmospheric layers.
-- **Surface**: Layered depth via subtle blur/translucency, ambient grain overlay (prevents gradient banding), responsive pointer lighting.
-- **Motion**: Scroll-scrubbed camera/layer progression, smooth damped pointer tracking (lerp), atmospheric idle drift.
+Best for flagship product launches, WebGL/shader experiments, immersive storytelling, gaming, sound/cinema experiences.
+- **Palette**: Deep **tonal** ambient fields (wet basalt, midnight ink, deep spruce, smoked glass, dark umber, or architectural fog) shaped by single-hue lightness shifts and neutral specular lighting—**explicitly avoid** purple/violet/indigo-to-cyan SaaS glow gradients.
+- **Typography**: High-legibility sans or sculpted serif floating cleanly above atmospheric layers.
+- **Surface**: Layered depth via subtle translucency, anti-banding tonal noise, responsive pointer lighting.
+- **Motion**: Scroll-scrubbed layer progression, damped pointer tracking, quiet atmospheric drift.
 
 ### 6. Tactile / Playful Craft
-Best for consumer apps, educational tools, creative playgrounds, community platforms.
-- **Palette**: Curated low-to-mid saturation mineral or print tones (e.g., cerulean, dusty rose, chalky slate-blue, cobalt, muted butter cream) anchored by crisp dark ink on a quiet off-white or tinted stone ground—avoid harsh neon greens or loud orange-yellows.
-- **Typography**: Friendly rounded or expressive geometric display paired with comfortable body text.
-- **Surface**: Soft pill shapes, layered physical stickers/cards with micro-tilt, tactile press states (`translateY(1px)`).
-- **Motion**: Lively spring feel with gentle overshoot, magnetic hover hints, satisfying stateful micro-interactions.
+Best for consumer apps, educational tools, food/lifestyle brands, creative playgrounds, community platforms.
+- **Palette**: Curated low-to-mid saturation mineral, botanical, or print pigments anchored by crisp dark ink on a quiet off-white or softly tinted ground—avoid harsh neon greens or loud default orange-yellows (earthy/warm pigments are fine when intrinsic to the subject).
+- **Typography**: Friendly rounded, quirky humanist, or expressive geometric display paired with comfortable body text.
+- **Surface**: Tactile geometry (soft pills, layered cut-paper cards, stamped tags, gentle tilt), physical press offsets.
+- **Motion**: Lively damped spring physics, magnetic hover hints, satisfying stateful micro-interactions.
 
 ---
 
 ## Color Craft & Breaking AI Hue Defaults
 
-Color restraint separates authored design from generic AI output. Derive every palette from the subject's real-world materiality rather than default "tech" tropes.
+Color restraint separates authored design from generic AI output. Derive every palette fresh from the subject's real-world materiality rather than default "tech" tropes or copied swatch tables.
 
 ### The 90 / 8 / 2 Neutral-Dominance Rule
 - **~85–95% Neutral Foundation**: Canvas background, stepped surface layers, primary ink, and muted copy carry almost the entire page.
 - **~5–10% Structural Signals**: `1px` hairlines, grid ticks, subtle tonal shadows, and muted metadata.
-- **0–5% Intentional Accent**: At most **one** deliberate hue for primary actions or key status cues. **0% (pure monochrome)** is frequently the sharpest, most timeless choice.
+- **0–5% Intentional Accent**: At most **one** deliberate hue for primary actions or key status cues. **0% (pure monochrome)** is often sharpest when photography or artifacts already provide color.
 
-### Three AI Hue Traps & Direct Replacements
-Unless the user or brand explicitly asks for them, steer clear of these overused defaults:
-1. **Purple / Indigo / Violet glow gradients** → Replace with *single-hue tonal darks* (obsidian → charcoal, midnight navy → slate), *crisp architectural light mode*, or *silver specular lighting*.
-2. **Matrix / Neon / Acid green on black** → Replace with *cool brushed aluminum, graphite + glacial white, or steel/ice-blue* instrument contrast.
-3. **Default Orange / Amber / Terracotta accents** → Replace with *cobalt/Klein blue, deep oxblood/burgundy, Swiss crimson, slate-teal, or pure monochrome ink*.
+### Three AI Hue Traps (And Avoiding Over-Correction)
+Unless the user or brand explicitly requests them, steer clear of these overused defaults:
+1. **Purple / Indigo / Violet glow gradients** → Shift to *single-hue tonal fields*, *crisp architectural light mode*, or *neutral specular lighting*.
+2. **Matrix / Neon / Acid green on black** → Shift to *low-chroma mineral/metal neutrals* with *one crisp, calm instrument cue*.
+3. **Recycled Orange / Amber / Terracotta accents** → Don't slap warm orange on unrelated SaaS/dev sites; reserve earthy/warm hues for subjects that literally evoke clay, timber, citrus, rust, flame, or desert.
+
+**Equally important — avoid collapsing into a 3-color cage:** Do not limit yourself to only monochrome, cobalt, crimson, or ice-blue. Any hue across the full wheel (botanical moss, mineral sage, deep spruce, slate-teal, storm blue, plum-ink, dusty rose, warm umber, walnut, raw linen, chalky ochre, graphite) feels authored when dialed to low-to-mid saturation and anchored inside an 85–95% neutral backbone.
 
 ### Polarity Discipline (When to Go Light vs. Dark)
 Dark canvases are not the default "premium" choice—pick polarity from the subject's native lighting:
-- **Default to light / paper / stone** for portfolios, photography, architecture, editorial, publishing, culture, consumer and lifestyle products, education, and most marketing sites. Daylight and white gallery walls make imagery and typography read with more authority.
+- **Default to light / paper / stone** for portfolios, photography, architecture, editorial, publishing, culture, consumer and lifestyle products, education, and most marketing sites. Daylight and gallery walls give imagery and typography more authority.
 - **Reserve dark** for intrinsically nocturnal, screen-lit, or instrument contexts: audio/video tooling, developer observability, gaming, cinema, hardware showcases, flagship spatial launches, and night-time/ambient stories.
 - **Do not pick dark just to look "cool"**: if you cannot name a subject reason for darkness, use a light or mid-tone neutral ground. When both exist, make the switch a deliberate concept (e.g., a theme toggle) rather than an unconsidered default.
 
-### Curated High-Craft Palette Families (Rotate by Subject — Never Reuse One Default)
-| Family | Best Fit | Ground (`--bg`) | Stepped Surface | Ink (`--ink`) | Restrained Accent (`--accent`) |
+### Subject-to-Palette Derivation Matrix (Compute Fresh Values Per Project)
+Do **not** reuse canned hex codes across projects. Pick a materiality family below, then compute **fresh OKLCH or hex values** inside the lightness/chroma bands (verifying WCAG `≥ 4.5:1` for body copy and `≥ 3:1` for display type):
+
+| Materiality Family | Typical Fit | Polarity Default | Ground & Surface Targets | Ink Contrast | Accent Hue Direction (0–1 Hue, Low–Mid Chroma) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Architectural Monochrome** | Studios, portfolios, luxury, precision tools | `#f6f7f8` (or `#0b0c0e` only for night/cinema subjects) | `#ffffff` (or `#141619`) | `#111317` (or `#f0f2f5`) | None — use `--ink` & subtle gray steps |
-| **Porcelain & Cobalt** | Modern software, Swiss editorial, design systems | `#f7f8fa` | `#ffffff` / `#eef1f5` | `#10141a` | `#1b4fd8` (deep cobalt) |
-| **Obsidian & Glacial Silver** | AI tools, infra, hardware, audio/video | `#090b0e` | `#12151a` / `#1a1f27` | `#edf0f5` | `#8ab4e8` (ice steel) or pure `#ffffff` |
-| **Midnight Prussian & Bone** | Flagship launches, spatial stories, finance/craft | `#0b1320` | `#121d2f` | `#ebe7df` | `#c8d6e5` (cool mist) or `#d6c3a5` (muted brass) |
-| **Chalk Stone & Oxblood** | Publishing, architecture, culture, essays | `#f3f1ed` | `#faf9f7` / `#e8e4dd` | `#171615` | `#6e1f28` (deep oxblood) |
-| **Brushed Aluminum & Swiss Ink** | Industrial design, technical products, showcases | `#eaedf0` | `#f8f9fa` | `#111315` | `#c41e24` (crisp crimson) or `#111315` |
+| **Gallery / Architectural Neutral** | Studios, portfolios, photography, architecture | Light (dark only for night/cinema) | High-value cool or warm neutral (`L* 94–98%`), stepped plates `±3–6%` | Deep near-black ink (`L* 6–12%`) | None (monochrome) — let imagery carry all color |
+| **Uncoated Paper & Print Ink** | Essays, publishing, books, indie software | Light | Slightly warm/cool matte neutral (`L* 92–96%`, subtle chroma `≤ 0.02`) | Soft charcoal-ink (`L* 8–15%`) | Single historic ink hue (iron-gall, pine, plum, burgundy, slate, sepia) |
+| **Anodized Instrument / Metal** | Dev tools, infra, audio/video, hardware | Dark *or* crisp light by context | Matte neutral metal (`L* 6–12%` dark / `L* 90–94%` light), tight `3–5%` steps | High-contrast neutral (`≥ 7:1`) | One clinical domain signal (low-chroma steel, teal, frost, crimson, or pure white) |
+| **Nocturnal / Ambient Stage** | Spatial launches, cinema, night stories, gaming | Dark | Deep tinted neutral (`L* 5–11%`, chroma `0.015–0.04` — basalt, spruce, indigo-ink, umber) | Warm or cool pale bone (`L* 88–94%`) | Subtle neutral specular highlight or single muted tonal shift |
+| **Botanical / Mineral Craft** | Tea, architecture, outdoor, wellness, ceramics, nature | Light | Chalk, linen, wet stone, or pale sage neutral (`L* 91–96%`, chroma `≤ 0.025`) | Deep earth/forest/charcoal ink (`L* 10–18%`) | Desaturated organic pigment (moss, spruce, clay, lichen, river slate, iron) |
+| **Swiss Industrial / Poster** | Culture, events, music, bold campaigns, launches | Either (high contrast) | Stark light paper or deep raw ink ground | Maximum contrast pair | One unapologetic flat duotone pigment drawn from the event/brand (zero gradients) |
+| **Tactile Ceramic / Print Play** | Consumer apps, education, toys, community, food | Light | Warm chalk or softly tinted neutral (`L* 92–96%`, chroma `≤ 0.02`) | Friendly dark graphite/ink | 1 grounded mineral/print accent (cerulean, dusty rose, sage, muted butter, plum) |
 
 ### Gradient & Lighting Discipline
-- Default to **solid stepped surfaces + `1px` hairlines + subtle grain**.
-- When atmospheric lighting is genuinely earned, keep gradients **monochromatic/tonal** (same hue shifting lightly in luminance) or **ultra-low-opacity radial ambient light (`≤ 10%`)**, and always pair with fine grain to avoid banding.
+- Default to **solid stepped surfaces + `1px` hairlines** (and only add procedural texture like grain, dot-grid, weave, or hatch when it reinforces the subject's materiality—pure flatness is often sharper).
+- When atmospheric lighting is genuinely earned, keep gradients **monochromatic/tonal** (same hue shifting lightly in luminance) or **ultra-low-opacity radial ambient light (`≤ 10%`)**, and pair with fine noise only if banding appears.
 - Never layer multi-hue neon glows, purple-to-cyan meshes, or saturated rainbow blurs behind body copy.
 
 ---
 
-## Composition & Concept Patterns (High-Craft Layouts)
-Pair your chosen archetype with one or two structural mechanics so the page feels deliberately art-directed rather than template-stacked:
-- **Split-Screen / Dual-Pane Cadence**: Pin one column (interactive 3D object, live preview, index, or thesis) while the opposite column scrolls through narrative chapters.
-- **Asymmetric Modular Grid (Bento with Intent)**: Organize mixed media (copy, short video loops, live stats, micro-widgets) in mathematically balanced, *unequal* cells—avoid identical 3-column clones.
-- **Horizontal Pinned Chapter**: Transition vertically into a temporary pinned horizontal strip for chronological stories, lookbooks, or step-by-step comparisons (with clean vertical fallback on narrow screens).
-- **Mixed-Media Tension**: Layer sharp digital rendering (UI/3D/precision grids) with analog or human contrast (subtle film grain, hand-drawn SVG strokes, organic blob/paper masks, tactile textures).
-- **Contextual Stage vs. Sterile Void**: Ground hero products or artifacts inside an atmospheric, believable environment rather than floating them against a flat empty gradient.
-- **Dual-Mode Surprise**: Offer a meaningful conceptual switch (e.g., disciplined monochrome grid ↔ high-voltage editorial contrast, or blueprint wireframe ↔ rendered showcase) that shifts palette, microcopy tone, and motion feel together.
-- **High-Contrast Dark Duotone (Use Sparingly)**: Deep obsidian or midnight-navy ground paired with a single razor-sharp accent (cobalt, glacial white, crimson, or silver)—never rainbow clutter, and skip cliché neon-lime or amber-orange defaults.
+## Hero Composition Taxonomy (Break the Left-Text / Right-Card Reflex)
+Do **not** default every page to `navbar → tiny mono eyebrow → left headline + 2 buttons | right framed card`. Pick a hero architecture native to the subject—and vary it across projects:
+- **Panoramic Plate / Full-Bleed Frame**: Full-width photography, film frame, or spatial canvas dominates `75–100%` of the viewport; title and single quiet action anchor an edge, corner, or clean lower band.
+- **Monumental Centered Masthead**: Oversized centered or symmetrical display wordmark/statement spanning the viewport width, balanced above a crisp visual artifact or clean scroll entry.
+- **Edge-to-Edge 50/50 Split Bleed**: Hard full-height seam dividing a rich edge-bleed photograph/object on one half from generous quiet typography on the other—zero floating inner box card.
+- **Typographic Masthead Over Viewport**: Giant condensed/display title stretched across the top edge like a print broadsheet or poster, pushing imagery, index rows, or live artifact neatly across the lower fold.
+- **Full-Viewport Interactive Canvas**: Live procedural scene, shader, WebGL artifact, or manipulable stage fills `100svh`; minimal headline, readout, and single trigger float softly in quiet negative space.
+- **Index-As-Hero**: Skip the marketing hero entirely—open directly on a clean masthead plus a rich, interactive list/grid of works, issues, specimens, or tracks with instant hover preview.
+- **Offset / Asymmetric Vertical Stack**: Narrow editorial column anchored off-center (e.g., left-third or right-third) leaving vast intentional negative space, punctuated by a tall cropped plate or overlapping index strip.
+
+## Copy Voice Matrix (Avoid Uniform Poetic Slogans)
+Do **not** force every headline into the same two-line comma-and-period aphorism (`A，B。`). Match syntax, length, and tone to the brand's real voice:
+- **Direct Technical Claim**: Plain, literal engineering statement naming what it actually does, with numbers or constraints inline (no poetic metaphor).
+- **Editorial Narrative**: Short declarative sentence or essay title paired with a thoughtful, grounded lead paragraph.
+- **Matter-of-Fact Catalog**: Name, place, year, discipline, or collection count—letting the work carry the emotion instead of a slogan.
+- **Conversational / Human**: Warm, everyday phrasing spoken by the maker or team, free of hype words and forced symmetry.
+- **Data / Benchmark Lead**: One concrete, verifiable figure or before/after delta carrying the focal scale, explained by a single crisp line.
+- **Imperative / Utility**: Short verb-led prompt that invites immediate action inside the live tool or playground.
+
+## Full-Page Skeletons & Composition Patterns
+Choose a **reading-flow skeleton** from how a visitor genuinely explores *this* subject—do **not** reuse a single `hero → stage → bento → table → CTA` chain across unrelated sites:
+- **Index-First Directory**: Compact masthead → sortable or hover-previewed project/catalog index → expandable specimen plates → quiet colophon.
+- **Pinned Dual-Pane Monograph**: Sticky interactive artifact/specimen/visual column paired with scrolling narrative chapters → full-bleed interlude → closing note.
+- **Exhibition Wall Sequence**: Poised opening plate → alternating wide, narrow, and offset media rhythms with generous silence → metadata/colophon sheet.
+- **Interactive Workbench / Spec**: Minimal thesis line → live interactive simulator/stage → focused parameter strip → direct comparison or proof → decisive action.
+- **Poster Manifesto & Chapters**: High-contrast typographic statement → rhythmic horizontal pinned or stepped beats → exposed schedule/index → bold closing band.
+- **Editorial Broadsheet / Dossier**: Asymmetric newspaper columns → pull-quote or diagram break → annotated notes → footnote CTA.
+
+Layer **one or two** structural mechanics onto your chosen skeleton:
+- **Asymmetric Modular Grid**: Unequal, mathematically balanced cells for mixed media—never identical 3-column clones.
+- **Horizontal Pinned Chapter**: Brief horizontal strip for timelines or lookbooks (with vertical fallback on narrow screens).
+- **Mixed-Media Tension**: Pair crisp digital precision with one analog or human counterpoint (paper/cloth cue, hand-drawn SVG mark, organic mask, or tactile plate).
+- **Contextual Stage vs. Sterile Void**: Ground featured artifacts inside a believable visual context rather than floating them in an empty box.
+- **Dual-Mode Surprise**: A conceptual switch (e.g., blueprint ↔ rendered, quiet index ↔ full-bleed plates, daylight ↔ darkroom) that shifts polarity, microcopy tone, and motion feel together.
 
 ---
 
 ## CJK + Latin Typography Rules
 When building Chinese (or multilingual) pages:
-- **Never** rely solely on a Latin font stack expecting CJK fallback to look balanced—explicitly specify clean CJK fallbacks (e.g., `"Noto Serif SC"`, `"Source Han Serif SC"`, `"Songti SC"` for editorial serif; `"Noto Sans SC"`, `"PingFang SC"`, `"HarmonyOS Sans SC"` for clean sans).
+- **Choose font genres by voice, not habit**: Pick one pairing suited to the subject—for example: humanist serif, transitional/editorial serif, high-contrast display serif, neo-grotesk, geometric sans, condensed poster sans, or crisp slab—and include monospace *only* when numbers, code, coordinates, or specs warrant it.
+- **Never** rely solely on a Latin font stack expecting CJK fallback to look balanced—explicitly specify clean CJK fallbacks matched to the chosen mood (serif CJK for editorial/literary serif displays; neutral/humanist CJK sans for clean or technical interfaces).
 - Use slightly more generous `line-height` for CJK body copy (`1.65–1.85`) than Latin (`1.45–1.6`).
 - Tighten tracking slightly on huge display headlines (`-0.01em` to `-0.03em`) and keep body text tracking natural (`0` to `0.02em`).
 - Add `font-variant-numeric: tabular-nums` to metrics, prices, timestamps, and counters.
@@ -108,45 +139,32 @@ When building Chinese (or multilingual) pages:
 
 ---
 
-## Starter Semantic Token Blueprint
+## Semantic Token Contract (Placeholder Schema — Fill Fresh Per Project)
+
+Define the token names below with **fresh, subject-derived values** (OKLCH or hex). Do not keep any default swatch, font trio, texture utility, or easing curve from prior projects:
 
 ```css
 :root {
-  /* Neutral monochrome baseline — swap tokens to a subject-derived palette family
-     above (or keep pure monochrome). Swap cleanly under [data-theme="dark"]. */
-  --bg: #f6f7f8;
-  --surface: #ffffff;
-  --surface-subtle: #eceef1;
-  --ink: #111317;
-  --muted: #5a606a;
-  --hairline: color-mix(in srgb, var(--ink) 11%, transparent);
-  --accent: #111317; /* Replace with 1 deliberate domain hue only when it adds clarity */
+  /* Polarity & materiality: compute fresh values from your Design Thesis */
+  --bg: /* <neutral-ground: high L* for light default, low L* only when nocturnal> */;
+  --surface: /* <stepped surface, 3–6% luminance offset from --bg> */;
+  --surface-subtle: /* <secondary recessed or tinted neutral plane> */;
+  --ink: /* <primary text ink, WCAG >= 7:1 on --bg where possible> */;
+  --muted: /* <secondary copy, WCAG >= 4.5:1 on --bg> */;
+  --hairline: color-mix(in srgb, var(--ink) /* <8–14%> */, transparent);
+  --accent: /* <optional 0–1 subject-derived hue, or reuse --ink for monochrome> */;
 
-  /* Type scale */
-  --font-display: "Instrument Serif", "Noto Serif SC", Georgia, serif;
-  --font-sans: "Inter", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  /* Typography: select genres matching the subject voice (with CJK fallback if needed) */
+  --font-display: /* <subject-display-font>, <cjk-match>, <generic-family> */;
+  --font-sans: /* <subject-body-font>, <cjk-match>, system-ui, sans-serif */;
+  --font-mono: /* <optional-mono-font for metrics/code only>, ui-monospace, monospace */;
 
-  /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
-  --dur-fast: 160ms;
-  --dur-med: 380ms;
-  --dur-slow: 680ms;
-}
-
-/* Prevent gradient banding & add quiet physical feel */
-.surface-grain {
-  background-image: radial-gradient(color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 0);
-  background-size: 16px 16px;
-}
-
-/* Fine drafting hatch alternative */
-.surface-hatch {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    color-mix(in srgb, var(--ink) 4%, transparent) 0 1px,
-    transparent 1px 10px
-  );
+  /* Motion: pick one physics family & timing scale from motion-vocabulary.md */
+  --ease-primary: /* <archetype-matched deceleration/spring/stepped curve> */;
+  --ease-ui: /* <crisp secondary control curve> */;
+  --dur-fast: /* <120–220ms> */;
+  --dur-med: /* <260–460ms> */;
+  --dur-slow: /* <480–850ms> */;
 }
 ```
+*(Apply surface textures such as paper grain, drafting grid, dot matrix, hatch, weave, or clean flat color selectively—only when the subject earns it, never as a reflex.)*

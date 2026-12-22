@@ -17,7 +17,7 @@ Turns imagery, video, gradients, or 3D geometry into crisp retro-technical graph
 Gives flat screens physical weight and analog tension.
 - **Paper, Curl & Peel**: Layer fine noise grain, subtle edge highlights, soft contact shadows, and `skew`/`rotateX`/`clip-path` lifts for stickers, envelopes, posters, or tear-away cards.
 - **Refraction & Lens**: Localized distortion lenses (`backdrop-filter` + SVG `<feDisplacementMap>` or GLSL UV offset) tracking cursor or scroll over imagery/type.
-- **Caustics & Tonal Silk Flows**: Layered animated radial/domain-warped fields or subtle specular light shifts—keep them **monochromatic or narrow-hue tonal** (e.g., obsidian-to-silver or deep navy light play) rather than saturated purple/pink/cyan rainbow washes. Reserve chromatic RGB edge splits strictly for brief motion bursts.
+- **Caustics & Tonal Silk Flows**: Layered animated radial/domain-warped fields or subtle specular light shifts—keep them **monochromatic or narrow-hue tonal** derived from the subject's palette rather than saturated purple/pink/cyan rainbow washes. Reserve chromatic RGB edge splits strictly for brief motion bursts.
 - **Contrast Pairing**: Combine a tactile matte texture (grain, hatch, cloth/paper) with one glossy/metallic focal object to maximize depth.
 
 ---
@@ -74,57 +74,4 @@ Cleaner, infinitely sharper, and lighter than bloated background videos:
 - **Acoustic / Harmonic Geometry**: Lissajous curves, phyllotaxis golden-angle spirals (`θ = i * 137.508°`), or wave-interference grids.
 - **Noise-Displaced Wireframe Terrain**: Low-poly/line grid scrolling slowly with distance fog—pairs tightly with technical dark themes.
 
----
-
-## 8. Quick Implementation Sketch: Rotating `1px` Conic Hairline Border
-```css
-@property --border-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-.aura-border {
-  position: relative;
-  border-radius: 12px;
-  padding: 1px;
-  background: conic-gradient(
-    from var(--border-angle),
-    transparent 0deg 260deg,
-    color-mix(in srgb, var(--ink) 55%, transparent) 320deg,
-    transparent 360deg
-  );
-  animation: spin-border 5s linear infinite;
-}
-.aura-border > .inner {
-  border-radius: 11px;
-  background: var(--surface);
-}
-@keyframes spin-border { to { --border-angle: 360deg; } }
-@media (prefers-reduced-motion: reduce) {
-  .aura-border { animation: none; background: var(--hairline); }
-}
-```
-
-## Quick Implementation Sketch: Cursor-Origin Button Fill
-```css
-.btn-radial {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-.btn-radial::before {
-  content: "";
-  position: absolute;
-  left: var(--x, 50%);
-  top: var(--y, 50%);
-  width: 240%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--ink);
-  transform: translate(-50%, -50%) scale(0);
-  transition: transform 420ms var(--ease-out);
-  z-index: -1;
-}
-.btn-radial:hover::before { transform: translate(-50%, -50%) scale(1); }
-```
-*(Set `--x` / `--y` on `pointerenter` using `e.clientX - rect.left` and `e.clientY - rect.top`.)*
+*(Mechanism hint: effects above stay balanced without a favored copy-paste snippet. For rotating `1px` hairline rings, animate a registered `@property` angle inside a `conic-gradient` border mask and freeze under `prefers-reduced-motion`. For cursor-origin button fills, set `--x`/`--y` on `pointerenter` and scale a clipped circular pseudo-element from the entry coordinates.)*

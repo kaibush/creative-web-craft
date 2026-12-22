@@ -8,12 +8,16 @@
 
 ```text
 creative-web-craft/
-├── SKILL.md                           # 核心 5 步工作流、配色护栏与触发描述
+├── SKILL.md                           # 核心 5 步工作流、去锚定护栏与触发描述
 ├── references/
-│   ├── aesthetic-directions.md        # 6 套美学方向 + 色彩反惯性体系与色板矩阵 + 构图 + 中英混排
-│   ├── motion-vocabulary.md           # 缓动家族 + 滚动/微交互/转场 + 技术栈与性能预算
+│   ├── aesthetic-directions.md        # 6 套美学方向 + 色彩推导矩阵 + 首屏构图/文案语气/整页骨架 + 中英混排
+│   ├── motion-vocabulary.md           # 缓动物理区间 + 入场/滚动/微交互/转场 + 技术栈与性能预算
 │   ├── effect-patterns.md             # 7 大交互与渲染效果模式（抖动/ASCII/材质/光边/画廊/场等）
-│   └── anti-slop-checklist.md         # 去模板味审校清单 + 新灵感蒸馏模板
+│   ├── media-and-assets.md            # 真实影像 vs 程序化图形 vs SVG 决策、生图与调色策略
+│   ├── engineering-craft.md           # 现代 CSS 原语 + 真交互状态机 + 存量项目/业务 UI + 可视化与无障碍
+│   └── anti-slop-checklist.md         # 去模板味/去锚定审校清单 + 新灵感蒸馏模板
+├── scripts/
+│   └── verify-page.mjs                # 零依赖 Chrome CDP 多视口截图与 DOM/对比度/溢出/动效自检脚本
 ├── install.sh                         # 一键安装 / 软链接 / 卸载脚本
 └── update.sh                          # 安全 fast-forward 更新脚本
 ```

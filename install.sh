@@ -80,9 +80,11 @@ install_to() {
     echo "[linked]  $label -> $dest"
   else
     rm -rf "$dest"
-    mkdir -p "$dest/references"
+    mkdir -p "$dest/references" "$dest/scripts"
     cp "$SCRIPT_DIR/SKILL.md" "$dest/SKILL.md"
     cp "$SCRIPT_DIR/references/"*.md "$dest/references/"
+    cp "$SCRIPT_DIR/scripts/"* "$dest/scripts/"
+    chmod +x "$dest/scripts/"*.mjs 2>/dev/null || true
     echo "[copied]  $label -> $dest"
   fi
 }
