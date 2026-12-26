@@ -8,10 +8,10 @@ Use this checklist to catch generic, forgettable, or over-animated patterns befo
 - [ ] **Default hue clichés**: Unmotivated multi-hue purple/cyan glows, acid-neon-on-black, or unrequested warm rust/vermilion/orange accents.
 - [ ] **Over-corrected narrow cage**: Forcing every unrelated site into the exact same restrained neutral formula when the direction calls for flat color-blocking, alternating polarity chapters, or cool/chromatic pigments.
 - [ ] **Muddy layering**: Competing saturated gradients or blur blobs behind copy instead of clean solid planes (neutral *or* flat chromatic), crisp typography, and clear contrast.
-- [ ] **Copy-paste grid**: Endless identical centered 3-column rounded cards with identical icon + title + 2-line caption.
+- [ ] **Copy-paste marketing grid**: Endless identical centered 3-column cards with generic icon + title + 2-line marketing blurb (note: a breathable 3-column *media-first* catalog or marketplace grid with real visual previews, generous padding, and clear focal anchor is valid high craft—only empty marketing card clones are slop).
 - [ ] **Fake or mismatched media**: Crude hand-drawn SVG scenes standing in for photography, interiors, ceramics, food, or physical products—or static gray boxes / unverified broken image URLs.
 - [ ] **Generic copy**: Buzzword headlines ("Next-gen", "Revolutionize", "Seamless experience", "Unleash your potential") instead of concrete, specific, rhythmic claims.
-- [ ] **Heavy shadows & blurry glass**: Oversized blurred shadows or milky `backdrop-filter` stacked on every element instead of crisp `1px` hairlines and surface stepping.
+- [ ] **Heavy shadows & blurry glass**: Oversized muddy gray drop shadows or milky `backdrop-filter` stacked on every card instead of crisp light hairlines, surface tone stepping, or restrained two-layer ambient elevation (`1px` contact + soft diffused shadow). Equally, avoid forcing harsh `1px solid #0a0a0a` sharp boxes when the user or subject asks for soft, rounded SaaS/marketplace craft.
 - [ ] **Animation soup**: Every element bouncing, fading, rotating, and parallaxing with mismatched easing curves.
 - [ ] **Font laziness**: Default unstyled system sans with no scale tension, no CJK pairing thought, or misaligned numbers.
 - [ ] **Accessibility blind spots**: Faint low-contrast muted text, invisible focus rings, broken keyboard nav, or content hidden when `prefers-reduced-motion` is on.

@@ -7,7 +7,7 @@
  * Usage:
  *   node scripts/roll-direction.mjs --subject "独立建筑摄影师作品集" [--count 3] [--seed 42] [--json] [--avoid id1,id2]
  *   node scripts/roll-direction.mjs --subject "..." --tags visual,commerce   # agent-supplied tags override keyword guessing
- *   node scripts/roll-direction.mjs --subject "..." --pin archetype=riso-zine,palette=botanical-mineral
+ *   node scripts/roll-direction.mjs --subject "..." --pin archetype=curated-market,geometry=soft-rounded --light --radius soft
  *   node scripts/roll-direction.mjs --stats | --list-tags
  *
  * Treat output as CANDIDATES: choose the best fit (or mutate one axis), never apply blindly.
@@ -68,16 +68,18 @@ if (!subject) {
 const count = Math.max(1, Math.min(8, Number(opt('count', '1')) || 1));
 const avoid = new Set(String(opt('avoid', '')).split(',').map((s) => s.trim()).filter(Boolean));
 const seedArg = opt('seed', '');
+const forceLight = flag('light');
+const radiusPref = String(opt('radius', '')).trim().toLowerCase(); // sharp | crisp | soft | pill
 
 // ---- subject -> tags ----
 const KEYWORDS = {
   visual: /photo|摄影|摄像|architect|建筑|室内|interior|portfolio|作品集|studio|工作室|fashion|时装|服装|gallery|画廊|展厅|art\b|艺术|illustrat|插画|design|设计师|film|影像/i,
-  tool: /\bdev|开发|\bapi\b|\bai\b|saas|infra|观测|profil|性能|code|编程|工具|平台|dashboard|控制台|audio|音频|降噪|video|剪辑|cli\b|compiler|数据库|database/i,
+  tool: /\bdev|开发|\bapi\b|\bai\b|saas|infra|观测|profil|性能|code|编程|工具|平台|dashboard|控制台|audio|音频|降噪|video|剪辑|cli\b|compiler|数据库|database|plugin|插件|theme|主题|studio|工坊/i,
   nocturnal: /audio|音频|降噪|video|视频|game|游戏|cinema|电影|observab|night|夜|music|音乐|dj\b|演出|直播|stream|darkroom|暗房/i,
   editorial: /blog|博客|essay|随笔|publish|出版|杂志|magazine|写作|文章|news|新闻|media|媒体|journal|期刊|书|podcast|播客|newsletter/i,
-  commerce: /shop|store|商城|电商|food|美食|茶|咖啡|coffee|餐|restaurant|craft|手作|ceramic|陶|瓷|brand|品牌|consumer|candle|香氛|花|bakery|烘焙|jewel|珠宝|furniture|家具/i,
+  commerce: /shop|store|商城|电商|market|市场|展馆|showcase|food|美食|茶|咖啡|coffee|餐|restaurant|craft|手作|ceramic|陶|瓷|brand|品牌|consumer|candle|香氛|花|bakery|烘焙|jewel|珠宝|furniture|家具/i,
   event: /festival|音乐节|event|活动|展览|exhibition|concert|演唱|campaign|发布会|conference|大会|hackathon|poster|海报/i,
-  spatial: /3d|webgl|launch|旗舰|flagship|immersive|沉浸|space|太空|metaverse|vr\b|ar\b|virtual|spatial|game|游戏/i,
+  spatial: /\b3d\b|webgl|launch|旗舰|flagship|immersive|沉浸|space|太空|metaverse|vr\b|ar\b|virtual|spatial|game|游戏/i,
   play: /kids|儿童|education|教育|learn|学习|community|社区|toy|玩具|playful|好玩|course|课程|school|学校/i,
   luxury: /luxury|奢|高端|jewel|珠宝|watch|腕表|perfume|香水|haute|private|私人|boutique|精品/i,
   civic: /government|政府|nonprofit|公益|ngo|health|医|bank|银行|financ|金融|insur|保险|law\b|律师|legal|research|研究|institut|协会|foundation|基金会|museum|博物馆|library|图书馆/i,
@@ -133,14 +135,20 @@ const rand = () => {
 };
 
 // ---- candidate filtering & weighting ----
-const isDarkSubject = tags.has('nocturnal') || tags.has('spatial');
+const isDarkSubject = !forceLight && (tags.has('nocturnal') || (tags.has('spatial') && !tags.has('commerce') && !tags.has('tool')));
 function candidates(axis, bias = new Set()) {
   return axes[axis]
     .filter((o) => !avoid.has(o.id))
     .filter((o) => !(o.avoid || []).some((t) => tags.has(t)))
     .filter((o) => {
-      // light neutral default: dark palettes only for nocturnal/spatial subjects
+      // light neutral default: dark palettes only for nocturnal/spatial subjects (unless --light)
       if (axis === 'palette' && o.pol === 'dark' && !isDarkSubject) return false;
+      if (axis === 'geometry' && radiusPref) {
+        if (radiusPref === 'soft' && !['soft-rounded', 'pill-capsule', 'tactile-layered'].includes(o.id)) return false;
+        if (radiusPref === 'pill' && !['pill-capsule', 'soft-rounded'].includes(o.id)) return false;
+        if (radiusPref === 'sharp' && o.id !== 'sharp-architectural') return false;
+        if (radiusPref === 'crisp' && o.id !== 'crisp-subtle') return false;
+      }
       return true;
     })
     .map((o) => {
@@ -175,6 +183,13 @@ function violates(pick) {
   if (pick.motion.id === 'stillness-first' && ['poster-masthead-collapse', 'smear-preloader', 'card-deal-scroll', 'warp-zoom', 'fluid-mask-hero'].includes(pick.effect.id)) return true;
   // no whimsical cursor/toy on civic/luxury-only subjects without play tags
   if ((tags.has('civic') || tags.has('luxury')) && !tags.has('play') && ['hold-to-burst', 'inertia-drag-toy'].includes(pick.effect.id)) return true;
+  // curated-market / soft-material shouldn't pair with sharp brutalist corners, ruled ledgers, or incongruous paradigms unless pinned
+  if (!pins.geometry && ['curated-market', 'soft-material', 'tactile-play'].includes(pick.archetype.id) && pick.geometry?.id === 'sharp-architectural') return true;
+  if (!pins.surface && pick.archetype.id === 'curated-market' && ['ruled-ledger', 'drafting-hatch', 'halftone-dots', 'dither-quantize'].includes(pick.surface.id)) return true;
+  if (!pins.grid && pick.archetype.id === 'curated-market' && ['baseline-ledger', 'off-grid-collage'].includes(pick.grid.id)) return true;
+  if (!pins.paradigm && pick.archetype.id === 'curated-market' && ['east-asian-vertical', 'interactive-book', 'tactile-hardware'].includes(pick.paradigm.id)) return true;
+  if (!pins.copy && pick.archetype.id === 'curated-market' && ['deadpan-manifesto', 'label-voice'].includes(pick.copy.id)) return true;
+  if (!pins.effect && pick.archetype.id === 'curated-market' && ['scramble-scroll-speed', 'fractured-word', 'torn-sheet-transition', 'dither-ascii-field'].includes(pick.effect.id)) return true;
   return false;
 }
 

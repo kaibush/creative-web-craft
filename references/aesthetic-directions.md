@@ -46,6 +46,13 @@ Best for consumer apps, educational tools, food/lifestyle brands, creative playg
 - **Surface**: Tactile geometry (soft pills, layered cut-out cards, stamped tags, gentle tilt), physical press offsets.
 - **Motion**: Lively damped spring physics, magnetic hover hints, satisfying stateful micro-interactions.
 
+### 7. Curated Digital Market / Crisp SaaS Craft
+Best for plugin/template marketplaces, design systems, AI studios, product showcases, and modern SaaS platforms (e.g., Awwwards Market or Semi Design / Linear light craft).
+- **Palette**: Pure white ground (`L* 99–100%`) layered with soft cool-neutral trays (`L* 96–97%`), faint light-grey dividers (never heavy `#0a0a0a` 1px boxes), deep charcoal ink, and one crisp functional accent.
+- **Typography**: Tight-tracked neo-grotesque display paired with clean sans body, generous padding, and minimal metadata—never clutter every card with monospace serial numbers or ledger badges.
+- **Surface & Geometry**: Concentric rounded containers (`16–24px` outer cards, `12–16px` inner media frames, `9999px` pill tabs/filters/buttons) paired with subtle two-layer ambient elevation (`1px` contact + soft diffused shadow).
+- **Motion**: Smooth, poised micro-lifts (`-2px` to `-4px` on hover, subtle image zoom) and effortless segmented pill transitions.
+
 ---
 
 ## Color Craft, Temperature Balance & Color-Blocking
@@ -76,6 +83,7 @@ Do **not** reuse canned hex codes across projects. Compute **fresh OKLCH or hex 
 | Materiality Family | Typical Fit | Polarity / Temp | Ground & Surface Targets | Ink Contrast | Accent / Hue Direction |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Pure Gallery White** | Studios, portfolios, photography, architecture | Light · Pure | Pure white or ultra-clean neutral (`L* 97–100%`, `C ≤ 0.004`), plates `±2–5%` | Deep neutral ink (`L* 6–12%`) | None (monochrome) — imagery provides all color |
+| **Pure White Studio** | Curated markets, SaaS showcases, AI/plugin studios | Light · Pure | Pure `#FFFFFF` canvas, soft cool-neutral trays (`L* 96–97%`), faint `#EDEDED`-range dividers | Deep charcoal (`L* 10–15%`) | One crisp domain signal (cobalt blue, coral, or slate) + soft pastel status pills |
 | **Cool Mist & Steel** | Software, audio, design systems, science, consumer | Light · Cool | Cool grey/blue-tinted neutral (`L* 93–97%`, `C 0.008–0.025`, cool hue) | Deep navy-charcoal (`L* 8–14%`) | Cobalt, steel-teal, slate-blue, or crisp graphite |
 | **Sage & Mineral Grey** | Tea, botanical, architecture, wellness, craft | Light · Cool–Neutral | Pale eucalyptus, river stone, or celadon-grey (`L* 92–96%`, `C ≤ 0.025`) | Deep spruce/charcoal ink (`L* 10–18%`) | Desaturated moss, jade-slate, river blue, or pine |
 | **Anodized Instrument** | Dev tools, infra, audio/video, hardware | Dark or Cool Light | Matte metal neutral (`L* 6–12%` dark / `L* 90–94%` light), tight `3–5%` steps | High-contrast neutral (`≥ 7:1`) | One clinical domain signal (ice, teal, crisp white, or muted crimson) |
@@ -152,6 +160,13 @@ Define the token names below with **fresh, subject-derived values** (OKLCH or he
   --muted: /* <secondary copy, WCAG >= 4.5:1 on --bg> */;
   --hairline: color-mix(in srgb, var(--ink) /* <8–14%> */, transparent);
   --accent: /* <optional 0–1 subject-derived hue, or reuse --ink for monochrome> */;
+
+  /* Geometry & elevation: choose sharp architectural OR soft concentric rounded */
+  --radius-sm: /* <2–4px sharp | 8–10px crisp | 10–12px soft> */;
+  --radius-md: /* <2–4px sharp | 10–12px crisp | 14–16px soft> */;
+  --radius-lg: /* <0–4px sharp | 12–16px crisp | 20–24px soft> */;
+  --radius-pill: 9999px;
+  --shadow-soft: /* <none for sharp/brutalist | subtle two-layer contact + ambient shadow for elevated surfaces> */;
 
   /* Typography: select genres matching the subject voice (with CJK fallback if needed) */
   --font-display: /* <subject-display-font>, <cjk-match>, <generic-family> */;

@@ -20,7 +20,8 @@
     {"id": "herbarium-field-notes", "label": "Herbarium / field notes: pressed-specimen plates, handwritten annotations, ruled notebook", "fit": ["commerce", "play", "editorial", "civic"], "avoid": ["tool"]},
     {"id": "data-longform", "label": "Data journalism longform: annotated charts, scroll-driven explanation, footnote rail", "fit": ["editorial", "civic", "tool"]},
     {"id": "paper-craft-cutout", "label": "Paper-craft cut-out: stacked layers with real contact shadows, folds, die-cut shapes", "fit": ["play", "commerce", "event"]},
-    {"id": "workshop-ledger", "label": "Workshop ledger: handbills, stamps, price lists, ruled columns, maker's marks", "fit": ["commerce", "luxury", "editorial"]}
+    {"id": "workshop-ledger", "label": "Workshop ledger: handbills, stamps, price lists, ruled columns, maker's marks", "fit": ["commerce", "luxury", "editorial"]},
+    {"id": "curated-market", "label": "Curated digital market / crisp product showcase: pure white ground, soft concentric radii, floating pill filters, media-led cards with diffused elevation", "fit": ["commerce", "tool", "visual", "play"]}
   ],
   "paradigm": [
     {"id": "tactile-hardware", "label": "Tactile physical instrument: rotary knobs, stepped detents, switches, LED/dot-matrix readouts", "fit": ["tool", "nocturnal", "commerce", "play"]},
@@ -50,6 +51,7 @@
   ],
   "palette": [
     {"id": "stark-white-ink", "label": "Pure stark white ground (zero cream cast) with sharp near-black ink", "pol": "light", "temp": "pure", "fit": ["visual", "luxury", "civic", "editorial", "tool"]},
+    {"id": "pure-white-studio", "label": "Pure white canvas with soft cool-grey trays, faint hairline dividers, deep charcoal ink, and 1 crisp functional accent", "pol": "light", "temp": "pure", "fit": ["commerce", "tool", "visual", "play"]},
     {"id": "cool-mist-steel", "label": "Cool mist / silver-blue light neutral with deep slate-navy ink and steel or cobalt cue", "pol": "light", "temp": "cool", "fit": ["tool", "civic", "commerce", "visual", "editorial"]},
     {"id": "sage-fog-mineral", "label": "Pale eucalyptus / river-stone grey-green neutral with deep spruce or charcoal ink", "pol": "light", "temp": "cool", "fit": ["commerce", "visual", "civic", "play"]},
     {"id": "pastel-studio-flat", "label": "Clean low-chroma studio tint (powder blue, cool lilac-grey, mint-ash) with crisp dark ink", "pol": "light", "temp": "cool", "fit": ["play", "commerce", "event", "visual"]},
@@ -84,6 +86,7 @@
     {"id": "script-accent", "label": "Plain sans/serif base with one handwritten accent voice for annotations", "fit": ["commerce", "play", "editorial", "visual"]},
     {"id": "cjk-song-led", "label": "CJK Song/Ming-led editorial with matched Latin serif italics", "fit": ["editorial", "luxury", "commerce", "visual"]},
     {"id": "cjk-hei-led", "label": "CJK Hei/gothic-led clean system with matched grotesk Latin", "fit": ["tool", "civic", "commerce", "spatial"]},
+    {"id": "tight-neo-grotesk", "label": "Tight-tracked neo-grotesque display paired with clean body sans and restrained tabular metadata", "fit": ["commerce", "tool", "visual", "play"]},
     {"id": "variable-reactive", "label": "Variable-axis family where weight/width react to scroll or pointer", "fit": ["event", "visual", "spatial", "play"]}
   ],
   "hero": [
@@ -115,7 +118,8 @@
     {"id": "chaptered-fullscreen", "label": "Full-screen chapters snapping between distinct environments", "fit": ["spatial", "event", "luxury", "visual"]},
     {"id": "pannable-canvas-world", "label": "2D pannable/zoomable exploration canvas with corner minimap and list-view toggle", "fit": ["visual", "luxury", "play", "commerce"]},
     {"id": "desktop-window-shell", "label": "Calm desktop shell: interactive icon/index triggers open draggable specimen windows (stacked cards on mobile)", "fit": ["visual", "tool", "play", "commerce"], "avoid": ["civic"]},
-    {"id": "vertical-colophon-flow", "label": "Vertical-rl masthead & asymmetric full-bleed plates → calm horizontal notes → colophon stamp", "fit": ["visual", "editorial", "commerce", "luxury"]}
+    {"id": "vertical-colophon-flow", "label": "Vertical-rl masthead & asymmetric full-bleed plates → calm horizontal notes → colophon stamp", "fit": ["visual", "editorial", "commerce", "luxury"]},
+    {"id": "market-showcase", "label": "Compact header → floating pill filter tray + search → featured split showcase → breathable 3-column media-first grid", "fit": ["commerce", "tool", "visual", "play"]}
   ],
   "effect": [
     {"id": "curtain-menu", "label": "Curtain clip-reveal menu with masked-line link stagger"},
@@ -188,7 +192,15 @@
     {"id": "dither-quantize", "label": "Dither / quantized-ink image treatment", "fit": ["tool", "event", "nocturnal", "visual"]},
     {"id": "noise-glass", "label": "Frosted noise glass panels (used once, not everywhere)", "fit": ["spatial", "nocturnal", "luxury", "tool"]},
     {"id": "emboss-deboss", "label": "Emboss/deboss tactility with soft contact shadows", "fit": ["luxury", "commerce", "play"]},
-    {"id": "photo-grain-film", "label": "Film grain over photography; UI stays clean", "fit": ["visual", "luxury", "nocturnal"]}
+    {"id": "photo-grain-film", "label": "Film grain over photography; UI stays clean", "fit": ["visual", "luxury", "nocturnal"]},
+    {"id": "elevated-white", "label": "Pure white surfaces with soft neutral trays, faint dividers, and gentle ambient elevation", "fit": ["commerce", "tool", "visual", "play"]}
+  ],
+  "geometry": [
+    {"id": "sharp-architectural", "label": "Sharp 0–2px corners with crisp 1px structural rules and zero drop shadow", "fit": ["editorial", "visual", "tool"]},
+    {"id": "crisp-subtle", "label": "Subtle 6–10px corners with clean 1px hairlines and light surface stepping", "fit": ["tool", "editorial", "civic"]},
+    {"id": "soft-rounded", "label": "Generous concentric radii (16–24px outer cards, 12px inner media, pill controls) with light diffused elevation", "fit": ["commerce", "play", "tool", "visual"]},
+    {"id": "pill-capsule", "label": "Capsule-dominant controls (9999px pill nav/filters/buttons) paired with 16–20px rounded display plates", "fit": ["commerce", "play", "event", "visual"]},
+    {"id": "tactile-layered", "label": "Softly rounded cut-outs and stepped volumes with gentle contact shadows", "fit": ["play", "commerce", "luxury"]}
   ],
   "grid": [
     {"id": "twelve-col-strict", "label": "Strict 12-column grid, content snaps to tracks"},

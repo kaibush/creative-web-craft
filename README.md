@@ -10,10 +10,10 @@
 creative-web-craft/
 ├── SKILL.md                           # 核心 5 步工作流、去锚定护栏与触发描述
 ├── references/
-│   ├── aesthetic-directions.md        # 6 套美学方向 + 色彩推导矩阵 + 首屏构图/文案语气/整页骨架 + 中英混排
+│   ├── aesthetic-directions.md        # 7 套美学方向（含纯白圆润策展市场） + 色彩推导矩阵 + 首屏构图/文案语气/整页骨架 + 中英混排
 │   ├── motion-vocabulary.md           # 缓动物理区间 + 入场/滚动/微交互/转场 + 技术栈与性能预算
 │   ├── effect-patterns.md             # 7 大交互与渲染效果模式（抖动/ASCII/材质/光边/画廊/场等）
-│   ├── combo-axes.json                # 13 条独立设计轴（含 16 种空间范式 + 色彩策略/色温平衡）
+│   ├── combo-axes.json                # 14 条独立设计轴（新增几何圆角/立体度轴 + 16 种空间范式 + 色彩策略/色温平衡）
 │   ├── signature-catalog.md           # 获奖级模式目录：菜单/文字/开场/滚动/转场/画廊/光标/物理玩具 + 题材匹配 + 实现契约
 │   ├── creative-paradigms.md          # 兼顾审美与创意：15 套非竖排空间范式（硬件/桌面OS/画布/物理/画轴/纵排/双栏/横展/3D/翻书/命令板/矩阵/星图/动态海报/灯箱）
 │   ├── creative-craft-recipes.md      # 纯机制渲染与交互配方（SVG光学滤镜/WebGL与3D展台/2D物理/Web Audio微音效/可玩微玩具+灵感素材图谱）
@@ -22,7 +22,7 @@ creative-web-craft/
 │   └── anti-slop-checklist.md         # 去模板味/去锚定审校清单 + 新灵感蒸馏模板
 ├── scripts/
 │   ├── verify-page.mjs                # 零依赖 Chrome CDP 多视口截图与 DOM/对比度/溢出/动效自检脚本
-│   └── roll-direction.mjs             # 按一句话题材自动抽取 N 套互不重复且题材相容的设计方向候选（支持 --seed/--avoid/--json）
+│   └── roll-direction.mjs             # 按一句话题材抽取设计方向候选（支持 --tags/--pin/--light/--radius/--seed/--avoid/--json）
 ├── install.sh                         # 一键安装 / 软链接 / 卸载脚本
 └── update.sh                          # 安全 fast-forward 更新脚本
 ```
