@@ -1,6 +1,6 @@
 # Motion Vocabulary & Interaction Recipes
 
-Great motion feels **inevitable and physical**, never noisy. Choose one easing family and at most **1–2 signature mechanics** per page; keep every other transition fast and quiet.
+Use these techniques when motion supports the brief. Reuse existing transitions and adapt timing to distance, input, and feedback needs.
 
 ## Golden Rules
 1. **GPU-first**: Animate `transform`, `opacity`, `clip-path`, and sparing `filter`. Avoid animating `top`, `left`, `width`, `height`, or heavy `box-shadow` continuously on scroll.
@@ -8,8 +8,8 @@ Great motion feels **inevitable and physical**, never noisy. Choose one easing f
 3. **Never trap content**: Staged reveals must include a safe fallback (e.g., CSS-only baseline visibility if JS fails, or a short timeout release).
 4. **Pointer scoping**: Wrap hover and custom cursor behavior in `@media (hover: hover) and (pointer: fine)` so touch devices stay crisp.
 
-## Easing Family Reference (Vary by Archetype — Do Not Reuse One House Curve)
-Pick **one** physical character suited to the subject and derive custom control points inside its range:
+## Easing examples
+The ranges below are starting points for custom motion:
 
 | Feel | Curve Character / Control Range | Typical Duration | Best For |
 | :--- | :--- | :--- | :--- |
@@ -23,8 +23,8 @@ Pick **one** physical character suited to the subject and derive custom control 
 
 ## Modular Motion Families
 
-### 1. Entrance Idioms (Rotate — Don't Default to Fade-Up Every Time)
-Choose an entrance mechanic that matches the archetype, and gate staged reveals safely (brief font-ready wait with timeout fallback + CSS baseline visibility so content never traps invisible):
+### 1. Entrance options
+If staging a reveal, leave the initial content visible when scripts fail or fonts load slowly:
 - **Stillness / Instant Presence**: Let strong typography and imagery appear immediately with zero entrance delay; reserve motion strictly for interaction.
 - **Clip-path Shutter Wipe**: Reveal plates or headings vertically/horizontally from a hard rule (`inset(...)`).
 - **Baseline Line Mask**: Slide text inside a clipped line container so type emerges cleanly from a baseline.
@@ -34,13 +34,13 @@ Choose an entrance mechanic that matches the archetype, and gate staged reveals 
 Always include a reduced-motion escape hatch (`@media (prefers-reduced-motion: reduce)`) that immediately resolves opacity, transform, clip-path, and stagger delays to their resting state.
 
 ### 2. Scroll-Linked Choreography
-Choose at most one focal scroll mechanic:
+Possible scroll behaviors:
 - **Sticky narrative stage**: Keep a visual frame `position: sticky` in one column while explanatory steps scroll past in the other, smoothly cross-fading or scrubbing state.
 - **Progressive edge/axis indicator**: Drive a hairline rule, section counter, or subtle frame scale via `animation-timeline: scroll()` (progressive enhancement) so progress feels physical without hijacking scroll.
 - **Threshold reveal**: Trigger one-shot section transitions via `IntersectionObserver` and unobserve immediately after entering view.
 
 ### 3. Hover & Micro-Interactions
-Choose one signature link/button language and reuse it consistently:
+Examples of feedback on links and buttons:
 - **Directional underline sweep**: `background-size: 0% 1px → 100% 1px` or `scaleX` pseudo-element reversing `transform-origin` on exit.
 - **Magnetic pull (sparingly on 1–2 primary CTAs)**: Track offset inside pointer bounds and smoothly lerp `translate3d(dx * 0.2, dy * 0.2, 0)`; reset on `pointerleave`.
 - **Spotlight hairline border**: Update `--mx` / `--my` CSS vars on pointer move to softly illuminate a card's `1px` border mask.

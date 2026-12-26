@@ -22,7 +22,7 @@ When a page showcases a tool, instrument, catalog, or workflow, build genuine cl
 
 ## 3. Working Inside Existing Repositories & App UIs
 This skill is not limited to greenfield single-file landing pages:
-- **Audit before editing (Preserve Function, Not Mediocre Visuals)**: When working inside an existing React / Next.js / Vite / Vue / Tailwind / shadcn codebase, read its routes, data bindings, i18n, layout shell, Tailwind/CSS tokens, and shared component primitives first. Keep business logic, routes, and inner pages unbroken (no careless global resets or duplicate heavy libraries), and run the repo's build/typecheck before finishing—but when the user asks to redesign/beautify a homepage, **do not feel trapped by a generic old layout or weak palette**: scope a bold visual overhaul cleanly to the page or deliberately elevate shared tokens.
+- **Scope edits to the request**: Inspect the relevant routes, data bindings, i18n, layout shell, tokens and components. Use local styles for local changes. If changing a shared primitive, check its other consumers. Preserve behavior and run applicable project checks.
 - **Component & State Discipline**: Keep components focused, typed, and composable; reuse existing headless primitives (e.g., Radix/Base UI/shadcn) for accessible dialogs, tabs, menus, and popovers instead of hand-rolling fragile focus traps.
 - **High-Density Application UIs vs. Editorial Landing Pages**: Dashboards, consoles, editors, settings screens, and data tables optimize for **scan speed, alignment, and predictable affordances**—not oversized hero drama or theatrical scroll reveals. Use tighter consistent spacing grids, crisp alignment, clear hierarchy between chrome and content, sticky table headers, sensible truncation (`title` tooltips / wrap rules), and calm transitions (`100–200ms`).
 
@@ -32,4 +32,4 @@ This skill is not limited to greenfield single-file landing pages:
   - Single semantic `<h1>`, logical heading outline, `<main>` / `<nav>` / `<footer>` landmarks, and proper `<button>` vs `<a href>` usage.
   - Visible `:focus-visible` outlines with crisp contrast and offset on every interactive control—never strip focus rings with `outline: none` alone.
   - Explicit accessible names (`aria-label`) for icon-only buttons, `aria-expanded` / `aria-controls` for disclosures, `role="tablist"` keyboard navigation for tabs, and minimum touch target size (`≥ 40–44px` on mobile).
-- **Document Finish**: Always include proper `<html lang="...">`, `<title>`, `<meta name="viewport">`, `<meta name="description">`, an inline SVG or real favicon, `<meta name="theme-color">` synced to `--bg`, and clean Open Graph tags (`og:title`, `og:description`) for shareable pages.
+- **Document metadata**: For new pages, set the language, title and viewport. Use the project’s metadata and icon conventions for shareable pages.

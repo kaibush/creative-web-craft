@@ -1,13 +1,6 @@
-# Creative Paradigms (Balancing Aesthetics & Originality)
+# Spatial interaction examples
 
-Great pages balance **both**:
-- **Aesthetic authority** — typography, proportion, deliberate palette & temperature, generous negative space, crisp contrast, strong frozen-frame composition.
-- **Creative originality** — an unexpected spatial/interaction paradigm or visual craft trick that makes the page feel genuinely invented rather than another vertical text-and-box brochure.
-
-Never sacrifice legibility, taste, or mobile usability for spectacle — and never let restraint flatten a page into a dry PDF.
-
-## Fifteen Non-Brochure Spatial Paradigms
-Pair **one** paradigm below with your rolled `archetype`, `colorMode`, `palette`, and `type`. Keep one paradigm per site and surround it with disciplined typography and calm negative space.
+Consider these only when spatial interaction helps a visitor explore, compare, or manipulate content, or the brief calls for an experiment. Check whether people can still find the content and complete the task without the gesture. Ordinary scrolling may fit better.
 
 ### 1. Tactile Hardware / Physical Instrument
 *Best for:* audio/music tools, cameras, hardware, dev utilities, industrial design.
@@ -84,7 +77,6 @@ Pair **one** paradigm below with your rolled `archetype`, `colorMode`, `palette`
 - **Creative leap**: Illuminated contact-sheet surface with a movable loupe/magnifier lens, crop/registration marks, exposure or before/after compare toggles.
 - **Aesthetic guardrail**: Neutral gallery/light-table tone so image colors stay true, razor-thin hairline guides, fine-pointer scoping on loupe effects.
 
-## Aesthetic × Creativity Balance Check
-1. **Does the paradigm belong to the subject?** (e.g., light-table for photography, rotary hardware for audio, vertical colophon for craft — not bolted on randomly.)
-2. **Does it look museum-worthy when frozen?** Pause all motion: typography, margins, contrast, and media crops must still feel composed and intentional.
-3. **Is there a calm counterpart?** Pair one bold spatial centerpiece with quiet supporting UI so the visitor always feels oriented.
+## Review
+
+Check the orientation cues, legibility at rest, touch behavior, and keyboard alternatives. Confirm that visitors can leave the interaction and resume normal navigation.

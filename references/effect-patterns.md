@@ -1,6 +1,6 @@
 # Interactive Component & Rendering Pattern Catalog
 
-A brand-free reference of distinctive visual effects and component mechanics. Pick **one focal effect** per page (plus quiet supporting micro-interactions) so the experience feels intentional rather than noisy.
+Optional techniques for an intended interaction. Choose based on the desired feedback and the project’s visual language.
 
 ---
 
@@ -17,21 +17,21 @@ Turns imagery, video, gradients, or 3D geometry into crisp retro-technical graph
 Gives flat screens physical weight and analog tension.
 - **Paper, Curl & Peel**: Layer fine noise grain, subtle edge highlights, soft contact shadows, and `skew`/`rotateX`/`clip-path` lifts for stickers, envelopes, posters, or tear-away cards.
 - **Refraction & Lens**: Localized distortion lenses (`backdrop-filter` + SVG `<feDisplacementMap>` or GLSL UV offset) tracking cursor or scroll over imagery/type.
-- **Caustics & Tonal Silk Flows**: Layered animated radial/domain-warped fields or subtle specular light shifts—keep them **monochromatic or narrow-hue tonal** derived from the subject's palette rather than saturated purple/pink/cyan rainbow washes. Reserve chromatic RGB edge splits strictly for brief motion bursts.
+- **Caustics & Silk Flows**: Layer animated radial or domain-warped fields, checking legibility across the animation.
 - **Contrast Pairing**: Combine a tactile matte texture (grain, hatch, cloth/paper) with one glossy/metallic focal object to maximize depth.
 
 ---
 
 ## 3. Expressive Buttons, Borders & Loaders
-Small signature controls immediately raise perceived craft:
-- **Buttons** (choose *one* style across the site):
+For controls that need additional feedback:
+- **Button examples**:
   - *Cursor-origin radial fill*: Update `--x`/`--y` on pointer enter; expand a circular fill pseudo-element from the entry point.
   - *Directional slide / split-label roll*: Duplicate label in `overflow: clip` and slide primary up while secondary glides in (`180–260ms`).
   - *Scramble / encrypt hover*: Cycle glyphs briefly on short CTA labels (`< 20` chars), settling cleanly back to `aria-label` text within `350ms`.
   - *Tactile offset / press*: Crisp `1px–2px` hard border offset that collapses on `:active` (`translate(2px, 2px)`).
   - *Arrow reveal*: Expand icon slot smoothly while nudging label horizontally.
 - **Borders**:
-  - *Rotating conic aura*: Mask a `@property --angle` spinning `conic-gradient` onto a `1px` border ring (`padding: 1px` mask composite) for subtle living focus—keep the highlight metallic/tonal (silver, soft white, or muted `--ink`), never neon rainbow or glowing purple, and apply to at most one focal element.
+   - *Rotating conic aura*: Mask a spinning `conic-gradient` onto a border ring. Preserve a visible static focus indicator.
   - *Pointer spotlight hairline*: Reveal a radial gradient strictly along card borders using shared container pointer coordinates.
 - **Loaders**:
   - Keep them *brief and purposeful*: hairline top/edge progress rule, crisp mechanical flap/counter readout, or minimal tile/gyro geometry. Never stall above-the-fold text behind decorative fake loaders.

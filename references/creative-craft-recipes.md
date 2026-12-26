@@ -1,6 +1,6 @@
 # Creative Craft & Rendering Recipes (Style-Agnostic Mechanisms)
 
-Pure technical mechanisms for raising visual and interactive ceiling—zero preset colors, fonts, or radii. Always adapt geometry, palette, and motion feel to your project's Design Thesis, and include `prefers-reduced-motion` fallbacks.
+Use a recipe only for a requested or useful effect. Adapt it to the project and provide reduced-motion fallbacks.
 
 ## 1. Zero-WebGL Optical & Print Craft (CSS + SVG Filters)
 - **Liquid / Heat / Organic Displacement**: Inline `<svg>` filter using `<feTurbulence type="fractalNoise">` + `<feDisplacementMap scale="...">` applied sparingly to one hero plate, headline hover, or image transition; animate `baseFrequency` or `scale` on pointer/hover, then settle cleanly back to `0` at rest so text stays razor-sharp.
@@ -13,7 +13,7 @@ Pure technical mechanisms for raising visual and interactive ceiling—zero pres
 - **Execution guardrails**:
   - Cap `devicePixelRatio` at `Math.min(window.devicePixelRatio, 2)`.
   - Pause the render loop (`cancelAnimationFrame`) whenever `document.hidden` is true or `IntersectionObserver` marks the canvas off-screen.
-  - Keep shader lighting monochromatic or narrow-hue tonal aligned with `--bg` / `--accent`—never default neon rainbows.
+   - Match the shader lighting to the intended scene and check contrast with any overlays.
   - Render a clean static first frame (or high-craft poster image) immediately so there is zero blank box while WebGL initializes or under `prefers-reduced-motion`.
 
 ## 3. Framerate-Independent 2D Physics & Tactile Drag

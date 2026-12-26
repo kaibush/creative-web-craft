@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /**
  * Direction roller for creative-web-craft.
- * Picks N distinct, subject-compatible design directions from references/combo-axes.json
- * so one-line wishes don't collapse onto the same house style.
+ * Samples optional brainstorming ideas from references/combo-axes.json.
  *
  * Usage:
  *   node scripts/roll-direction.mjs --subject "独立建筑摄影师作品集" [--count 3] [--seed 42] [--json] [--avoid id1,id2]
@@ -10,7 +9,7 @@
  *   node scripts/roll-direction.mjs --subject "..." --pin archetype=curated-market,geometry=soft-rounded --light --radius soft
  *   node scripts/roll-direction.mjs --stats | --list-tags
  *
- * Treat output as CANDIDATES: choose the best fit (or mutate one axis), never apply blindly.
+ * Subject keywords affect weights; they do not parse user constraints.
  */
 import { readFileSync } from 'node:fs';
 import { randomInt } from 'node:crypto';
@@ -29,7 +28,7 @@ const opt = (n, d) => {
 };
 
 if (flag('help') || flag('h')) {
-  console.log('Usage: node scripts/roll-direction.mjs --subject "<one-line wish>" [--count N] [--seed S] [--json] [--avoid id,id] | --stats');
+  console.log('Usage: node scripts/roll-direction.mjs --subject "<one-line wish>" [--tags tag,tag] [--count N] [--seed S] [--json] [--avoid id,id] [--pin axis=id,axis=id] [--light | --dark] [--radius sharp|crisp|soft|pill] | --stats | --list-tags');
   process.exit(0);
 }
 
@@ -46,11 +45,11 @@ if (flag('stats')) {
 const TAG_HELP = {
   visual: 'photography, architecture, design studio, art, fashion, portfolios — work is looked at',
   tool: 'developer / AI / audio-video / infra / SaaS tools — work is operated',
-  nocturnal: 'screen-lit or night contexts: audio, video, games, cinema, observability (allows dark polarity)',
+  nocturnal: 'screen-lit or night contexts: audio, video, games, cinema, observability',
   editorial: 'writing, publishing, media, essays, newsletters — work is read',
   commerce: 'selling physical/consumer goods, food, craft, brands',
   event: 'festivals, exhibitions, campaigns, launches with a date',
-  spatial: '3D / WebGL / immersive / flagship launches (allows dark polarity)',
+  spatial: '3D / WebGL / immersive / flagship launches',
   play: 'education, kids, community, toys, playful products',
   luxury: 'high-end, jewelry, watches, boutique, private services',
   civic: 'institutions, health, finance, legal, research, museums, nonprofits',
@@ -68,8 +67,28 @@ if (!subject) {
 const count = Math.max(1, Math.min(8, Number(opt('count', '1')) || 1));
 const avoid = new Set(String(opt('avoid', '')).split(',').map((s) => s.trim()).filter(Boolean));
 const seedArg = opt('seed', '');
-const forceLight = flag('light');
-const radiusPref = String(opt('radius', '')).trim().toLowerCase(); // sharp | crisp | soft | pill
+function fail(message) {
+  console.error(`Error: ${message}`);
+  process.exit(2);
+}
+if (flag('light') && flag('dark')) fail('Choose either --light or --dark.');
+const polarity = flag('light') ? 'light' : flag('dark') ? 'dark' : null;
+const geometryIds = {
+  sharp: ['sharp-architectural'],
+  crisp: ['crisp-subtle'],
+  soft: ['soft-rounded', 'pill-capsule', 'tactile-layered'],
+  pill: ['pill-capsule'],
+};
+const radius = opt('radius', '').trim().toLowerCase();
+if (flag('radius') && !Object.hasOwn(geometryIds, radius)) fail('Use --radius sharp|crisp|soft|pill.');
+
+function allowed(axis, item) {
+  if (avoid.has(item.id)) return false;
+  if (axis === 'palette' && polarity) return item.pol === polarity;
+  if (axis === 'geometry' && radius) return geometryIds[radius].includes(item.id);
+  if (axis === 'colorMode' && polarity && item.id === 'alternating-polarity') return false;
+  return true;
+}
 
 // ---- subject -> tags ----
 const KEYWORDS = {
@@ -87,7 +106,7 @@ const KEYWORDS = {
 // Preferred: the calling agent understands the subject semantically and passes --tags.
 // Keyword regexes are only a fallback when --tags is absent.
 const tagsArg = String(opt('tags', '')).split(',').map((t) => t.trim().toLowerCase()).filter(Boolean);
-const unknownTags = tagsArg.filter((t) => !(t in TAG_HELP));
+const unknownTags = tagsArg.filter((t) => !Object.hasOwn(TAG_HELP, t));
 if (unknownTags.length) {
   console.error(`Error: unknown tag(s): ${unknownTags.join(', ')}. Valid: ${Object.keys(TAG_HELP).join(', ')}`);
   process.exit(2);
@@ -99,19 +118,21 @@ if (!tags.size) {
   tagSource = 'keyword fallback';
 }
 if (!tags.size) {
-  tagSource = 'none matched (uniform random)';
-  console.error('Note: no keyword matched this subject. Re-run with --tags <t1,t2> (see --list-tags) chosen by YOU from the wish\'s meaning; rolling uniformly meanwhile.');
+  tagSource = 'none matched';
+  console.error('Note: no subject tags matched. Sampling without subject hints.');
 }
 
 // --pin axis=id,axis=id : lock chosen axes and roll the rest around them
 const pins = {};
+if (flag('pin') && !opt('pin', '').trim()) fail('Use --pin axis=id,axis=id.');
 for (const pair of String(opt('pin', '')).split(',').map((x) => x.trim()).filter(Boolean)) {
-  const [ax, id] = pair.split('=');
-  const found = (axes[ax] || []).find((o) => o.id === id);
+  const [ax, id, extra] = pair.split('=');
+  const found = AXIS_KEYS.includes(ax) && extra === undefined && axes[ax].find((o) => o.id === id);
   if (!found) {
     console.error(`Error: --pin ${pair} is not a valid axis=id (axes: ${AXIS_KEYS.join(', ')}).`);
     process.exit(2);
   }
+  if (!allowed(ax, found) || (pins[ax] && pins[ax] !== found)) fail(`Conflicting constraint: --pin ${pair}.`);
   pins[ax] = found;
 }
 
@@ -124,8 +145,8 @@ function hash32(s) {
   }
   return h >>> 0;
 }
-const seed = seedArg ? hash32(`${subject}|${seedArg}`) : randomInt(1, 2 ** 31 - 1);
-let state = seed >>> 0;
+const seed = seedArg || randomInt(1, 2 ** 31 - 1);
+let state = hash32(`${subject}|${seed}`);
 const rand = () => {
   state = (state + 0x6d2b79f5) >>> 0;
   let t = state;
@@ -135,31 +156,18 @@ const rand = () => {
 };
 
 // ---- candidate filtering & weighting ----
-const isDarkSubject = !forceLight && (tags.has('nocturnal') || (tags.has('spatial') && !tags.has('commerce') && !tags.has('tool')));
 function candidates(axis, bias = new Set()) {
-  return axes[axis]
-    .filter((o) => !avoid.has(o.id))
-    .filter((o) => !(o.avoid || []).some((t) => tags.has(t)))
-    .filter((o) => {
-      // light neutral default: dark palettes only for nocturnal/spatial subjects (unless --light)
-      if (axis === 'palette' && o.pol === 'dark' && !isDarkSubject) return false;
-      if (axis === 'geometry' && radiusPref) {
-        if (radiusPref === 'soft' && !['soft-rounded', 'pill-capsule', 'tactile-layered'].includes(o.id)) return false;
-        if (radiusPref === 'pill' && !['pill-capsule', 'soft-rounded'].includes(o.id)) return false;
-        if (radiusPref === 'sharp' && o.id !== 'sharp-architectural') return false;
-        if (radiusPref === 'crisp' && o.id !== 'crisp-subtle') return false;
-      }
-      return true;
-    })
-    .map((o) => {
-      const fit = o.fit || [];
-      const hit = fit.filter((t) => tags.has(t)).length;
-      const biasHit = fit.filter((t) => bias.has(t)).length; // coherence with the chosen archetype
-      let w = fit.length === 0 ? 1 : hit > 0 ? 2 + hit * 2 + biasHit : biasHit > 0 ? 0.6 + biasHit * 0.5 : 0.08; // off-tag wildcards stay possible but rare
-      // Counter automatic warm-cream drift on non-editorial/non-commerce wishes
-      if (axis === 'palette' && o.temp === 'warm' && !tags.has('editorial') && !tags.has('commerce')) w *= 0.45;
-      return { o, w };
-    });
+  const available = axes[axis].filter((item) => allowed(axis, item));
+  if (!available.length) fail(`No ${axis} choices satisfy the supplied constraints.`);
+  return available.map((o) => {
+    const fit = o.fit || [];
+    const hit = fit.filter((t) => tags.has(t)).length;
+    const biasHit = fit.filter((t) => bias.has(t)).length;
+    const mismatch = (o.avoid || []).some((t) => tags.has(t));
+    // Subject and archetype associations are hints, never hard exclusions.
+    const w = mismatch ? 0.1 : 1 + 2 * hit + biasHit;
+    return { o, w };
+  });
 }
 function weightedPick(list, usedIds) {
   const pool = list.filter(({ o }) => !usedIds.has(o.id));
@@ -173,36 +181,14 @@ function weightedPick(list, usedIds) {
   return src[src.length - 1].o;
 }
 
-// ---- cross-axis rules ----
-function violates(pick) {
-  // keep atmospheric / webgl stage out of purely editorial-light picks
-  if (pick.effect.id === 'webgl-stage' && pick.hero.id === 'statement-wall') return true;
-  // dark palette needs a nocturnal/spatial subject (already filtered) — no-op safeguard
-  if (pick.palette.pol === 'dark' && !isDarkSubject) return true;
-  // stillness-first conflicts with motion-led effects
-  if (pick.motion.id === 'stillness-first' && ['poster-masthead-collapse', 'smear-preloader', 'card-deal-scroll', 'warp-zoom', 'fluid-mask-hero'].includes(pick.effect.id)) return true;
-  // no whimsical cursor/toy on civic/luxury-only subjects without play tags
-  if ((tags.has('civic') || tags.has('luxury')) && !tags.has('play') && ['hold-to-burst', 'inertia-drag-toy'].includes(pick.effect.id)) return true;
-  // curated-market / soft-material shouldn't pair with sharp brutalist corners, ruled ledgers, or incongruous paradigms unless pinned
-  if (!pins.geometry && ['curated-market', 'soft-material', 'tactile-play'].includes(pick.archetype.id) && pick.geometry?.id === 'sharp-architectural') return true;
-  if (!pins.surface && pick.archetype.id === 'curated-market' && ['ruled-ledger', 'drafting-hatch', 'halftone-dots', 'dither-quantize'].includes(pick.surface.id)) return true;
-  if (!pins.grid && pick.archetype.id === 'curated-market' && ['baseline-ledger', 'off-grid-collage'].includes(pick.grid.id)) return true;
-  if (!pins.paradigm && pick.archetype.id === 'curated-market' && ['east-asian-vertical', 'interactive-book', 'tactile-hardware'].includes(pick.paradigm.id)) return true;
-  if (!pins.copy && pick.archetype.id === 'curated-market' && ['deadpan-manifesto', 'label-voice'].includes(pick.copy.id)) return true;
-  if (!pins.effect && pick.archetype.id === 'curated-market' && ['scramble-scroll-speed', 'fractured-word', 'torn-sheet-transition', 'dither-ascii-field'].includes(pick.effect.id)) return true;
-  return false;
-}
-
 const used = Object.fromEntries(AXIS_KEYS.map((k) => [k, new Set()]));
 const roll = [];
 for (let n = 0; n < count; n++) {
-  let pick;
-  for (let tries = 0; tries < 40; tries++) {
-    pick = {};
-    pick.archetype = pins.archetype || weightedPick(candidates('archetype'), used.archetype);
-    const bias = new Set(pick.archetype.fit || []);
-    for (const k of AXIS_KEYS) if (k !== 'archetype') pick[k] = pins[k] || weightedPick(candidates(k, bias), used[k]);
-    if (!violates(pick)) break;
+  const pick = {};
+  pick.archetype = pins.archetype || weightedPick(candidates('archetype'), used.archetype);
+  const bias = new Set(pick.archetype.fit || []);
+  for (const k of AXIS_KEYS) {
+    if (k !== 'archetype') pick[k] = pins[k] || weightedPick(candidates(k, bias), used[k]);
   }
   for (const k of AXIS_KEYS) used[k].add(pick[k].id);
   roll.push(pick);
@@ -214,8 +200,8 @@ if (flag('json')) {
 }
 
 console.log(`Subject: ${subject}`);
-console.log(`Tags: ${[...tags].join(', ') || '(none)'} [${tagSource}]   (polarity default: ${isDarkSubject ? 'dark allowed' : 'light neutral — pure/cool/chromatic first'})`);
-console.log(`Seed: ${seed}  (re-run with --seed <n> for a reproducible roll; omit for a fresh roll)\n`);
+console.log(`Tags: ${[...tags].join(', ') || '(none)'} [${tagSource}]`);
+console.log(`Seed: ${seed}\n`);
 roll.forEach((r, i) => {
   console.log(`## Direction ${String.fromCharCode(65 + i)}`);
   for (const k of AXIS_KEYS) {
@@ -224,4 +210,4 @@ roll.forEach((r, i) => {
   }
   console.log('');
 });
-console.log('Next: COMMIT to this rolled direction (only re-roll or mutate ONE axis on a genuine tone/polarity clash), derive fresh palette values/fonts/easing yourself, and state the choice in 3–4 plain lines.');
+console.log('Optional ideas only. Check each against the brief and discard any that do not fit together.');

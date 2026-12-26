@@ -1,7 +1,7 @@
 {
-  "_readme": "Independent design axes. A direction = one pick per axis. `fit`: subject tags that favor the option (omit = universal). `avoid`: subject tags that exclude it. Tags: visual, tool, nocturnal, editorial, commerce, event, spatial, play, luxury, civic. Values are descriptions of mechanisms, never copy-paste swatches or font names.",
+  "_readme": "Independent design axes. Random samples include every axis; use only relevant ideas. `fit`: subject tags that favor the option (omit = universal). `avoid`: subject tags that lower its weight. Tags: visual, tool, nocturnal, editorial, commerce, event, spatial, play, luxury, civic. Values are descriptions of mechanisms, never copy-paste swatches or font names.",
   "archetype": [
-    {"id": "editorial-print", "label": "Editorial / print precision: matte archival or crisp white stock, ink, ruled sections, serif-led voice", "fit": ["editorial", "civic", "commerce"], "avoid": ["spatial"]},
+    {"id": "editorial-print", "label": "Editorial / print precision: publication grid, ruled sections, serif-led voice", "fit": ["editorial", "civic", "commerce"], "avoid": ["spatial"]},
     {"id": "instrument-ui", "label": "Technical instrument UI: stepped metal planes, tabular readouts, taut motion", "fit": ["tool", "nocturnal"]},
     {"id": "gallery-minimal", "label": "Gallery minimal: vast silence, plates, tiny captions, one sculptural focal object", "fit": ["visual", "luxury"]},
     {"id": "swiss-poster", "label": "Swiss / neo-brutalist poster: exposed grid, hard offsets, giant grotesque, flat duotone", "fit": ["event", "editorial", "visual"]},
@@ -21,7 +21,7 @@
     {"id": "data-longform", "label": "Data journalism longform: annotated charts, scroll-driven explanation, footnote rail", "fit": ["editorial", "civic", "tool"]},
     {"id": "paper-craft-cutout", "label": "Paper-craft cut-out: stacked layers with real contact shadows, folds, die-cut shapes", "fit": ["play", "commerce", "event"]},
     {"id": "workshop-ledger", "label": "Workshop ledger: handbills, stamps, price lists, ruled columns, maker's marks", "fit": ["commerce", "luxury", "editorial"]},
-    {"id": "curated-market", "label": "Curated digital market / crisp product showcase: pure white ground, soft concentric radii, floating pill filters, media-led cards with diffused elevation", "fit": ["commerce", "tool", "visual", "play"]}
+    {"id": "curated-market", "label": "Curated digital market / product showcase: category filters, comparable media previews and clear item details", "fit": ["commerce", "tool", "visual", "play"]}
   ],
   "paradigm": [
     {"id": "tactile-hardware", "label": "Tactile physical instrument: rotary knobs, stepped detents, switches, LED/dot-matrix readouts", "fit": ["tool", "nocturnal", "commerce", "play"]},
@@ -39,7 +39,7 @@
     {"id": "node-constellation", "label": "Node-graph / connected constellation: hairline-linked spatial map with cluster filter and slide-over dossier", "fit": ["tool", "spatial", "editorial", "civic", "visual"]},
     {"id": "kinetic-poster-stage", "label": "Kinetic poster / reactive type stage: oversized interactive letterforms fill viewport, details in clean drawer", "fit": ["event", "visual", "editorial", "play"]},
     {"id": "light-table-desk", "label": "Darkroom / light-table inspection desk: contact sheet, movable loupe magnifier, crop marks, compare toggles", "fit": ["visual", "luxury", "commerce", "tool"]},
-    {"id": "classic-editorial-scroll", "label": "High-craft asymmetric vertical scroll with varied section cadences and one focal interactive centerpiece"}
+    {"id": "classic-editorial-scroll", "label": "Asymmetric vertical scroll with varied section cadences"}
   ],
   "colorMode": [
     {"id": "restrained-neutral", "label": "Restrained neutral (85–95% ground + 0–1 accent hue)", "fit": ["visual", "tool", "civic", "luxury"]},
@@ -122,6 +122,7 @@
     {"id": "market-showcase", "label": "Compact header → floating pill filter tray + search → featured split showcase → breathable 3-column media-first grid", "fit": ["commerce", "tool", "visual", "play"]}
   ],
   "effect": [
+    {"id": "no-effect", "label": "No decorative effects"},
     {"id": "curtain-menu", "label": "Curtain clip-reveal menu with masked-line link stagger"},
     {"id": "corner-menu", "label": "Corner-expanding menu from a single origin"},
     {"id": "annotated-menu", "label": "Annotated table-of-contents menu with marginal notes", "fit": ["editorial", "visual", "civic"]},
