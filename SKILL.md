@@ -24,7 +24,8 @@ Read the current request and corrections alongside the actual page, supplied ima
 
 - Lay out the information in the order visitors need it. Size the main subject or working area before decorating the surrounding space. Check how much useful content fits in the first viewport. A visitor comparing items needs stable alignment across entries; a visitor inspecting one item may need room to see its detail.
 - Create hierarchy through relative scale, position, contrast, and grouping. Align related edges and baselines. Compare spacing within groups to spacing between groups. Let repeated elements share rules, and make meaningful differences visible. If the design feels generic, look for a specific piece of content, asset, or useful interaction that deserves more emphasis.
-- Set type with the actual language and text lengths. Check wrapping, punctuation, mixed scripts, and numerals in the rendered font. Choose colors and surfaces against real imagery and control states. Preserve specified values and reuse project tokens where applicable.
+- Set type with the actual language and text lengths. Check wrapping, punctuation, mixed scripts, and numerals in the rendered font.
+- **Give color a visible job.** Start with the requested palette, product identity and existing tokens. For an open palette, choose colors that help people recognize the product, find an action, distinguish selection, or feel the intended mood. “Clean”, “premium” and a white background do not imply grayscale. Check the UI apart from its images: if all the color disappears, decide whether that matches the brief. Keep deliberate monochrome when requested or supported by the design.
 - Use supplied copy and [media](references/media-and-assets.md) in their intended roles. Keep factual claims grounded. Don't invent metrics, clients, sections, or controls to fill a template. When imagery is central, compose around its subject and aspect ratio early; check the crop again on narrow screens.
 - Build the requested interactions and their relevant states. Motion can explain change, provide feedback, or be the experience itself. A static page is complete when it meets the brief. Keep essential content and actions available with keyboard, touch, and reduced motion.
 
@@ -32,7 +33,7 @@ Read the current request and corrections alongside the actual page, supplied ima
 
 Compare against the acceptance criteria **before** judging polish. For existing pages capture the affected state before editing when practical. With a browser, inspect the rendered page at the target size and a contrasting width, using matching viewports for side-by-side comparisons. Correct major differences in structure and visual weight before tuning details. Test relevant flows, fix observed defects, and recheck affected views. Run applicable project checks.
 
-Use the [review checklist](references/anti-slop-checklist.md) for a deeper pass. With Node 22+ and Chrome/Chromium, `node <skill-dir>/scripts/verify-page.mjs <file-or-url> --out <temporary-directory>` captures desktop, full-page, and mobile screenshots plus `report.json`. Inspect the images; the report alone cannot establish visual quality. Be clear about any missing verification.
+Use the [review checklist](references/anti-slop-checklist.md) for a deeper pass. With Node 22+ and Chrome/Chromium, `node <skill-dir>/scripts/verify-page.mjs <file-or-url> --out <temporary-directory>` captures desktop, full-page, and mobile screenshots plus `report.json`. Inspect the images. Compare intended colors with visible controls at rest and in active states. A declared `--accent` or a colorful thumbnail alone says little about the interface. Be clear about any missing verification.
 
 ## Optional resources
 

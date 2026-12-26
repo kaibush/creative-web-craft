@@ -27,6 +27,8 @@ creative-web-craft/
 └── update.sh                          # 安全 fast-forward 更新脚本
 ```
 
+颜色验收时，将作品图片与界面分开看。`verify-page.mjs` 的 `report.json` 分别记录声明的 `fingerprint.accentToken` 和桌面、移动端的 `fingerprint.controlColors`、`mobile.controlColors`。后两项按文字色和背景色组合抽样，透明背景、渐变、图片和子元素仍需结合截图判断。
+
 ## 安装方式
 
 ### 方式 A：Git 克隆 + 一键软链接（推荐，一次安装三端共用）

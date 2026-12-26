@@ -10,6 +10,7 @@ Review only what applies to the task. A requested feature can resemble a familia
 
 ## Diagnose visible problems
 
+- **Color drift:** compare the intended palette to the screenshot, separating media from navigation, actions, selected controls, and surfaces. If the intended color appears only on hover, in assets, or in unused variables, inspect the final computed styles and correct the mismatch. Preserve intentional monochrome.
 - **Competing emphasis:** glance at the whole view. If an incidental element attracts attention before the intended subject, adjust its scale, placement, contrast, or motion.
 - **Unclear grouping:** follow the reading order. Check whether gaps, alignment, and repeated treatments imply the right relationships. Remove containers or labels that misrepresent them.
 - **Awkward typography:** inspect actual loaded fonts, mixed scripts, line endings, long values, and narrow widths. Check whether a desktop line break damages the mobile title.

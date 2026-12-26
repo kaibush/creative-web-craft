@@ -46,26 +46,19 @@ Best for consumer apps, educational tools, food/lifestyle brands, creative playg
 - **Surface**: Tactile geometry (soft pills, layered cut-out cards, stamped tags, gentle tilt), physical press offsets.
 - **Motion**: Lively damped spring physics, magnetic hover hints, satisfying stateful micro-interactions.
 
-### 7. Curated Digital Market / Crisp SaaS Craft
-An example for browsing a collection of digital products.
-- **Palette**: White canvas, cool neutral trays, light dividers, charcoal ink, and a functional accent.
-- **Typography**: Compact display paired with clean sans body and consistent metadata.
-- **Surface & Geometry**: Concentric rounded containers (`16–24px` outer cards, `12–16px` inner media frames, `9999px` pill tabs/filters/buttons) paired with subtle two-layer ambient elevation (`1px` contact + soft diffused shadow).
-- **Motion**: Smooth, poised micro-lifts (`-2px` to `-4px` on hover, subtle image zoom) and effortless segmented pill transitions.
-
----
+### 7. Digital marketplace
+When visitors compare products, keep shared attributes aligned. Give the collection a recognizable identity while preserving each product’s own colors. Try a selection or primary action in the product’s brand color and check it against both vivid previews and sparse listings. Maintain non-color cues such as weight or shape. Choose preview sizes and type hierarchy based on what buyers need to compare.
 
 ## Color strategies
 
-Start with the specified palette, project tokens, and actual imagery. When choosing between treatments, compare the same content in context. Examples:
+Use the brief to decide where color belongs. These approaches can overlap:
 
-### Color Strategies (Rotate Across Projects — Don't Default to Restrained Beige)
-- **Restrained Neutral (`90 / 8 / 2`)**: Pure white, cool silver-grey, stone, or deep dark ground (`85–95%`) + structural rules (`5–10%`) + 0–1 accent hue (`0–5%`). Best for galleries, tools, and documentation.
-- **Flat Color-Blocks**: Full-bleed solid chromatic bands (deep cobalt, spruce green, wine, slate-teal, mineral ochre, graphite) paired with crisp high-contrast ink and zero gradients. Best for bold brands, festivals, creative landing pages, and campaigns.
-- **Alternating Polarity Chapters**: Stark light bands snapping cleanly into deep dark or saturated solid bands per section—high rhythm without clutter.
-- **Duotone Contrast**: Two committed flat hues (foreground + ground) carrying the entire site; zero muddy grays or soft blurs.
-- **Monochrome Imagery-Led**: Pure white/black/neutral UI chrome where full-bleed photography provides 100% of the color.
-- **Tinted Monochromatic**: One calm hue family (blue-slate, sage-green, plum-grey, steel) stepped cleanly in lightness across ground, panels, borders, and ink.
+- **Brand-led**: Carry a recognizable hue through related actions, selected states, or larger surfaces. Compare the actual resting page with brand materials.
+- **Content-led**: Let artwork set the mood. Check how the interface reads when the media changes, is still loading, or disappears in compact views.
+- **Categorical**: Where users repeatedly distinguish groups, assign consistent colors to meaningful categories with labels or icons. Keep status meanings unambiguous.
+- **Atmospheric**: Let color cover enough of the composition to establish the requested mood. Test text and interactive states against the full range of underlying tones.
+- **Monochrome**: When the direction calls for it, create distinctions through value, scale, texture, and shape. Preserve color in supplied assets unless the brief calls for recoloring them.
+
 ### Checking color in context
 
 - Separate lightness from temperature. A request for a lighter result might concern a specific surface, text contrast, or the whole theme. Keep unrelated choices intact.

@@ -42,14 +42,19 @@
     {"id": "classic-editorial-scroll", "label": "Asymmetric vertical scroll with varied section cadences"}
   ],
   "colorMode": [
-    {"id": "restrained-neutral", "label": "Restrained neutral (85–95% ground + 0–1 accent hue)", "fit": ["visual", "tool", "civic", "luxury"]},
+    {"id": "brand-led", "label": "Carry the product identity through action, selection and surface colors", "fit": ["commerce", "tool", "civic", "event"]},
+    {"id": "category-led", "label": "Distinguish recurring groups with consistent colors and labels", "fit": ["commerce", "tool", "editorial", "play"]},
+    {"id": "atmospheric-color", "label": "Layer light and shade in colors drawn from the scene", "fit": ["visual", "spatial", "nocturnal", "play"]},
+    {"id": "restrained-neutral", "label": "Neutral base with contrast between surfaces and controls", "fit": ["visual", "tool", "civic", "luxury"]},
     {"id": "flat-color-blocks", "label": "Flat color-blocks: full-bleed solid chromatic sections paired with crisp ink (zero gradients)", "fit": ["event", "commerce", "play", "visual"]},
     {"id": "alternating-polarity", "label": "Alternating polarity chapters: crisp light bands snapping into deep dark or saturated bands"},
     {"id": "duotone-contrast", "label": "Committed duotone: two flat hues carry the entire system", "fit": ["event", "editorial", "visual"]},
-    {"id": "monochrome-imagery-led", "label": "Pure monochrome UI chrome; photography/media supplies 100% of color", "fit": ["visual", "luxury", "commerce"]},
+    {"id": "monochrome-imagery-led", "label": "Monochrome frame that lets the artwork supply color", "fit": ["visual", "luxury", "commerce"]},
     {"id": "tinted-monochromatic", "label": "Single calm hue family stepped cleanly in lightness across ground, surfaces, rules, and ink"}
   ],
   "palette": [
+    {"id": "brand-daylight", "label": "Light ground with product colors on prominent controls and tinted selection surfaces", "pol": "light", "temp": "chromatic", "fit": ["commerce", "tool", "play", "civic"]},
+    {"id": "brand-after-dark", "label": "Deep chromatic ground with luminous brand highlights and softer related fills", "pol": "dark", "temp": "chromatic", "fit": ["commerce", "tool", "visual", "nocturnal"]},
     {"id": "stark-white-ink", "label": "Pure stark white ground (zero cream cast) with sharp near-black ink", "pol": "light", "temp": "pure", "fit": ["visual", "luxury", "civic", "editorial", "tool"]},
     {"id": "pure-white-studio", "label": "Pure white canvas with soft cool-grey trays, faint hairline dividers, deep charcoal ink, and 1 crisp functional accent", "pol": "light", "temp": "pure", "fit": ["commerce", "tool", "visual", "play"]},
     {"id": "cool-mist-steel", "label": "Cool mist / silver-blue light neutral with deep slate-navy ink and steel or cobalt cue", "pol": "light", "temp": "cool", "fit": ["tool", "civic", "commerce", "visual", "editorial"]},

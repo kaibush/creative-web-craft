@@ -155,6 +155,28 @@ function createCdpClient(wsUrl) {
   return { ready, send, on, close: () => ws.close() };
 }
 
+// Sample computed styles separately from declared tokens. These are not pixel
+// measurements: images, gradients, overlays and descendants can change the result.
+function viewportControlColors() {
+  const samples = [];
+  const seen = new Set();
+  for (const el of document.querySelectorAll('a[href], button, input, select, [role="button"], [role="tab"], [aria-current]')) {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height || r.bottom <= 0 || r.right <= 0 || r.top >= innerHeight || r.left >= innerWidth) continue;
+    if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    const cs = getComputedStyle(el);
+    const text = cs.color;
+    const fill = cs.backgroundColor;
+    const key = text + '/' + fill;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const label = (el.getAttribute('aria-label') || el.innerText || el.localName).trim().slice(0, 32);
+    samples.push({ label, text, fill });
+    if (samples.length === 16) break;
+  }
+  return samples;
+}
+
 const AUDIT_FN = `(() => {
   const parseRgba = (str) => {
     const m = str && str.match(/rgba?\\(\\s*([\\d.]+)[,\\s]+([\\d.]+)[,\\s]+([\\d.]+)(?:[,\\/\\s]+([\\d.]+))?\\s*\\)/);
@@ -309,6 +331,7 @@ const AUDIT_FN = `(() => {
     bgLum: Number(bgLum.toFixed(2)),
     bgTemp,
     accentToken: accentRaw || null,
+    controlColors: (${viewportControlColors})(),
     displayFont: h1El ? getComputedStyle(h1El).fontFamily.split(',')[0].replace(/["']/g, '').trim() : null,
     bodyFont: getComputedStyle(document.body).fontFamily.split(',')[0].replace(/["']/g, '').trim(),
     heroLayout,
@@ -372,6 +395,7 @@ const MOBILE_CHECK_FN = `(() => {
     scrollWidth: document.documentElement.scrollWidth,
     overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
     smallTargets,
+    controlColors: (${viewportControlColors})(),
   };
 })()`;
 
@@ -543,7 +567,7 @@ try {
   console.log(`Output: ${outDir}`);
   console.log(`  desktop: ${audit.desktop.innerWidth}x900  scrollH=${audit.desktop.scrollHeight}px  overflow=${audit.desktop.overflowPx}px  h1=${audit.desktop.h1Count}`);
   console.log(`  mobile:  ${mobile.innerWidth}x844  overflow=${mobile.overflowPx}px  smallTargets(<36px)=${mobile.smallTargets}`);
-  console.log(`  look:    bg=${audit.fingerprint.bgHex} (${audit.fingerprint.bgTemp})  accent=${audit.fingerprint.accentToken || 'n/a'}  hero=${audit.fingerprint.heroLayout}  display=${audit.fingerprint.displayFont || 'n/a'}`);
+  console.log(`  look:    bg=${audit.fingerprint.bgHex} (${audit.fingerprint.bgTemp})  declaredAccent=${audit.fingerprint.accentToken || 'n/a'}  hero=${audit.fingerprint.heroLayout}  display=${audit.fingerprint.displayFont || 'n/a'}`);
   console.log(`  media:   img=${audit.media.imgTotal} (broken=${audit.media.imgBroken.length})  svg=${audit.media.inlineSvgCount}  canvas=${audit.media.canvasCount}`);
   console.log(`  fonts:   loaded=[${audit.fonts.loaded.join(', ')}]`);
   console.log(`  reduced: trappedHidden=${reducedMotion.trappedHiddenCount}`);
